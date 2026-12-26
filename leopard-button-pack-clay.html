@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leopard Clay Button</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh;
+    display: grid; place-items: center;
+    background: #f1e2d6;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  }
+
+  .leo-btn {
+    position: relative;
+    width: 270px; height: 84px;
+    padding: 0; border: none; cursor: pointer;
+    border-radius: 34px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #6b1414;
+    -webkit-tap-highlight-color: transparent;
+    /* clay: soft, wide outer shadow */
+    box-shadow:
+      16px 18px 32px rgba(120,60,40,.35),
+      -10px -10px 24px rgba(255,255,255,.85),
+      4px 6px 10px rgba(90,30,20,.25);
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+  }
+  .leo-btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      20px 24px 40px rgba(120,60,40,.38),
+      -12px -12px 28px rgba(255,255,255,.9),
+      4px 8px 12px rgba(90,30,20,.25);
+  }
+  .leo-btn:active {
+    transform: translateY(2px) scale(.97);
+    box-shadow:
+      6px 8px 14px rgba(120,60,40,.3),
+      -6px -6px 14px rgba(255,255,255,.8);
+    transition-duration: .1s;
+  }
+  .leo-btn:focus-visible { outline: 3px solid #b5523d; outline-offset: 6px; }
+
+  /* Pattern, softened slightly so it reads as matte clay */
+  .leo-btn svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: -3;
+    filter: saturate(.85) contrast(.92);
+  }
+
+  /* Clay volume: light top-left, inner shadow bottom-right */
+  .leo-btn .depth {
+    position: absolute; inset: 0; z-index: -2;
+    border-radius: inherit; pointer-events: none;
+    box-shadow:
+      inset 8px 8px 16px rgba(255,225,200,.55),
+      inset -10px -12px 20px rgba(40,5,0,.6),
+      inset 0 0 0 1px rgba(255,230,210,.2);
+  }
+  .leo-btn:active .depth {
+    box-shadow:
+      inset 4px 4px 10px rgba(255,225,200,.4),
+      inset -6px -8px 14px rgba(40,5,0,.55);
+  }
+
+  /* Label */
+  .leo-btn span {
+    position: relative;
+    font-size: 26px; font-weight: 800;
+    letter-spacing: .05em;
+    color: #fff3e6;
+    text-shadow:
+      2px 3px 0 rgba(70,10,5,.85),
+      0 0 12px rgba(0,0,0,.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leo-btn, .leo-btn:hover, .leo-btn:active { transition: none; transform: none; }
+  }
+</style>
+<style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}button:focus-visible,[role="slider"]:focus-visible{outline:3px solid #8b2860;outline-offset:5px}</style></head>
+<body>
+
+<button class="leo-btn" type="button">
+  <svg aria-hidden="true">
+    <filter id="leoGlitter" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <!-- 1) Organic spot noise -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="11" result="noise"/>
+      <feComponentTransfer in="noise" result="stretch">
+        <feFuncR type="linear" slope="3" intercept="-1"/>
+      </feComponentTransfer>
+      <feColorMatrix in="stretch" type="matrix"
+        values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="gray"/>
+
+      <!-- 2) Split into bands: burgundy centre → black ring → gold web -->
+      <feComponentTransfer in="gray" result="leopard">
+        <feFuncR type="discrete" tableValues="0.58 0.55 0.50 0.42 0.02 0.02 0.02 0.02 0.80 0.88 0.88 0.88"/>
+        <feFuncG type="discrete" tableValues="0.03 0.03 0.03 0.02 0.01 0.01 0.01 0.01 0.50 0.57 0.57 0.57"/>
+        <feFuncB type="discrete" tableValues="0.04 0.04 0.04 0.03 0.01 0.01 0.01 0.01 0.14 0.18 0.18 0.18"/>
+      </feComponentTransfer>
+
+      <!-- 3) Gold area mask -->
+      <feColorMatrix in="leopard" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4 0 0 -1" result="goldMask"/>
+
+      <!-- 4) Glitter grains -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="grain">
+        <animate attributeName="baseFrequency" values="0.9;0.93;0.9" dur="1.6s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix in="grain" type="matrix"
+        values="0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.6  14 0 0 0 -8.6" result="sparkle"/>
+      <feGaussianBlur in="sparkle" stdDeviation="0.6" result="sparkleGlow"/>
+      <feMerge result="sparkles">
+        <feMergeNode in="sparkleGlow"/>
+        <feMergeNode in="sparkle"/>
+      </feMerge>
+      <feComposite in="sparkles" in2="goldMask" operator="in" result="goldSparkles"/>
+
+      <!-- 5) Subtle tone variation inside the gold -->
+      <feColorMatrix in="grain" type="matrix"
+        values="0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.05  1.4 0 0 0 -0.55" result="tone"/>
+      <feComposite in="tone" in2="goldMask" operator="in" result="goldTone"/>
+
+      <feMerge>
+        <feMergeNode in="leopard"/>
+        <feMergeNode in="goldTone"/>
+        <feMergeNode in="goldSparkles"/>
+      </feMerge>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#leoGlitter)"/>
+  </svg>
+  <i class="depth" aria-hidden="true"></i>
+  <span>Explore</span>
+</button>
+
+</body>
+</html>

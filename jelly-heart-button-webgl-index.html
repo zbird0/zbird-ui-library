@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelly Heart Button</title>
+<style>
+  /* ---------- Demo page (not part of the component) ---------- */
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;font-family:system-ui,sans-serif;color:#8a5a70;
+    background:repeating-conic-gradient(#f3eef1 0 25%,#fff 0 50%) 0 0/24px 24px} /* checkerboard = transparency indicator */
+  .states{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,4vw,28px);width:min(100% - 24px,540px)}
+  .states figure{margin:0;text-align:center;font-size:13px}
+
+  /* ---------- Component ---------- */
+  .jelly-heart{--size:220px;width:var(--size);height:calc(var(--size)*1.05);display:block;position:relative;border:none;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .jelly-heart canvas{width:100%;height:100%;display:block;pointer-events:none}
+  .jelly-heart:focus-visible{outline:3px solid #ff5fa2;outline-offset:4px;border-radius:28px}
+  .jelly-heart:disabled{cursor:not-allowed}
+</style>
+<style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}button:focus-visible,[role="slider"]:focus-visible{outline:3px solid #8b2860;outline-offset:5px}</style></head>
+<body>
+
+<!-- Usage: <button class="jelly-heart" aria-label="Like"></button>  ·  size: --size -->
+<button class="jelly-heart" aria-label="Like"></button>
+
+<div class="states">
+  <figure><button class="jelly-heart" style="--size:110px" aria-label="Normal" tabindex="-1"></button><figcaption>Normal</figcaption></figure>
+  <figure><button class="jelly-heart is-hover" style="--size:110px" aria-label="Hover" tabindex="-1"></button><figcaption>Hover</figcaption></figure>
+  <figure><button class="jelly-heart is-pressed" style="--size:110px" aria-label="Pressed" tabindex="-1"></button><figcaption>Pressed</figcaption></figure>
+  <figure><button class="jelly-heart" style="--size:110px" aria-label="Disabled" disabled></button><figcaption>Disabled</figcaption></figure>
+</div>
+
+<script>
+(() => {
+const VS = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+
+const FS = `
+precision highp float;
+uniform vec2 uRes;
+uniform float uLift, uSquash, uDis;
+
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+
+/* iq — round cone */
+float sdRoundCone(vec3 p,vec3 a,vec3 b,float r1,float r2){
+  vec3 ba=b-a; float l2=dot(ba,ba); float rr=r1-r2; float a2=l2-rr*rr; float il2=1./l2;
+  vec3 pa=p-a; float y=dot(pa,ba); float z=y-l2;
+  vec3 xv=pa*l2-ba*y; float x2=dot(xv,xv); float y2=y*y*l2; float z2=z*z*l2;
+  float k=sign(rr)*rr*rr*x2;
+  if(sign(z)*a2*z2>k) return sqrt(x2+z2)*il2-r2;
+  if(sign(y)*a2*y2<k) return sqrt(x2+y2)*il2-r1;
+  return (sqrt(x2*a2*il2)+y*rr)*il2-r1;
+}
+
+const float BASE=-0.57;   /* surface the heart rests on */
+const float ZS=1.42;      /* depth: smaller values look puffier */
+
+float map(vec3 p){
+  p.y -= uLift*0.075;
+  /* physical squash: anchored at the bottom, volume preserved */
+  float sy=1.-0.10*uSquash, sx=1./sqrt(sy);
+  p.y=(p.y-BASE)/sy+BASE; p.x/=sx; p.z/=sx;
+  float sc=min(sy,sx);
+  p.z*=ZS;
+  float d1=sdRoundCone(p,vec3(-.30,.25,0.),vec3(0.,-.455,0.),.40,.115);
+  float d2=sdRoundCone(p,vec3( .30,.25,0.),vec3(0.,-.455,0.),.40,.115);
+  return smin(d1,d2,.13)/ZS*sc;
+}
+
+vec3 nrm(vec3 p){
+  const vec2 e=vec2(1.,-1.)*.0015;
+  return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));
+}
+
+/* studio setup: wide softbox top-left, thin rim light back-right */
+const vec3 L_KEY=vec3(-0.56,0.66,0.50);
+const vec3 L_RIM=vec3(0.92,0.18,-0.35);
+vec3 env(vec3 d){
+  vec3 c=mix(vec3(.74,.56,.66),vec3(.98,.92,.95),smoothstep(-.5,.9,d.y));
+  c+=smoothstep(.55,1.,-d.z)*.40;   /* back light passing through: centre glows, edges deepen */
+  c+=smoothstep(.88,.98,dot(d,normalize(L_RIM)))*.7;
+  return c;
+}
+/* single wide curved softbox top-left, so no second highlight lands on the right lobe */
+float keyLight(vec3 r,vec3 p){
+  float k=dot(r,normalize(vec3(-.60,.66,.45)));
+  float soft=smoothstep(.62,.97,k);
+  float side=smoothstep(.40,-.30,p.x);   /* light from the left: the right lobe only catches a little */
+  return soft*mix(.18,1.,side);
+}
+
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y*1.42;
+  vec3 ro=vec3(0.,0.,3.2), rd=normalize(vec3(uv,-2.7));
+
+  float t=2.4, d=1.; bool hit=false;
+  for(int i=0;i<110;i++){
+    d=map(ro+rd*t);
+    if(d<.0006){hit=true;break;}
+    t+=d*.7;
+    if(t>4.2) break;
+  }
+
+  /* floor shadow (soft, pink-tinted) */
+  vec2 sp=uv-vec2(0.,-0.505);
+  float rx=.40*(1.-.22*uLift+.10*uSquash), ry=.045*(1.+.4*uLift);
+  float sh=exp(-2.2*(sp.x*sp.x/(rx*rx)+sp.y*sp.y/(ry*ry)))*.20*(1.-.35*uLift);
+  vec3 shCol=vec3(.72,.18,.42);
+
+  if(!hit){
+    float a=sh*(1.-.5*uDis);
+    gl_FragColor=vec4(shCol*a,a);
+    return;
+  }
+
+  vec3 p=ro+rd*t, n=nrm(p);
+  float ndv=max(dot(n,-rd),0.);
+  float F=.04+.96*pow(1.-ndv,5.);
+
+  /* pass light through the jelly: refraction + thickness */
+  vec3 rd2=refract(rd,n,1./1.45);
+  vec3 q=p-n*.004; float th=0.;
+  for(int i=0;i<48;i++){
+    float di=-map(q);
+    if(di<.0012) break;
+    float st=max(di*.8,.005);
+    q+=rd2*st; th+=st;
+  }
+  vec3 n2=nrm(q);
+  vec3 rd3=refract(rd2,-n2,1.45);
+  if(dot(rd3,rd3)<.01) rd3=reflect(rd2,-n2);
+
+  vec3 sigma=vec3(.07,3.1,1.35);              /* bubblegum pink absorption */
+  float fr0=pow(1.-ndv,2.);
+  vec3 trans=env(rd3)*exp(-sigma*(th+fr0*.45));
+  vec3 sss=vec3(1.,.30,.58)*(1.-exp(-th*2.4))*.30;  /* soft pink inner glow */
+  vec3 col=trans+sss;
+
+  vec3 r=reflect(rd,n);
+  col=mix(col,env(r),F);
+
+  /* wide curved reflection from the top-left */
+  col+=keyLight(r,p)*.85*vec3(1.,.97,.99);
+  col+=smoothstep(.2,.95,dot(r,normalize(L_KEY)))*.05;
+
+  /* thin rim light on the right edge */
+  float fr=pow(1.-ndv,3.);
+  col+=fr*smoothstep(.15,.85,n.x)*smoothstep(-.6,.4,n.y)*.70*vec3(1.,.88,.94);
+
+  col=clamp(col,0.,1.);
+  float a=mix(.90,1.,fr);
+
+  float g=dot(col,vec3(.299,.587,.114));
+  col=mix(col,vec3(g)*1.04+.02,uDis*.85);
+  a*=1.-.45*uDis;
+
+  gl_FragColor=vec4(col*a,a);
+}`;
+
+function compile(gl, type, src){
+  const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+class JellyHeart{
+  constructor(btn){
+    this.btn=btn;
+    const c=this.canvas=document.createElement("canvas");
+    btn.appendChild(c);
+    const gl=this.gl=c.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:true});
+    if(!gl){ btn.textContent="♥"; return; }
+    const pr=gl.createProgram();
+    gl.attachShader(pr,compile(gl,gl.VERTEX_SHADER,VS));
+    gl.attachShader(pr,compile(gl,gl.FRAGMENT_SHADER,FS));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,"a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    this.u={res:gl.getUniformLocation(pr,"uRes"),lift:gl.getUniformLocation(pr,"uLift"),sq:gl.getUniformLocation(pr,"uSquash"),dis:gl.getUniformLocation(pr,"uDis")};
+
+    this.lift={x:0,v:0,t:0}; this.sq={x:0,v:0,t:0}; this.dis={x:0,v:0,t:0};
+    this.hover=false; this.press=false;
+    this.applyStatic(true);
+
+    const set=()=>{this.updateTargets();};
+    btn.addEventListener("pointerenter",()=>{this.hover=true;set();});
+    btn.addEventListener("pointerleave",()=>{this.hover=false;this.press=false;set();});
+    btn.addEventListener("pointerdown",()=>{this.press=true;set();});
+    btn.addEventListener("pointerup",()=>{this.press=false;set();});
+    btn.addEventListener("pointercancel",()=>{this.press=false;set();});
+    btn.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){this.press=true;set();}});
+    btn.addEventListener("keyup",()=>{this.press=false;set();});
+    btn.addEventListener("blur",()=>{this.press=false;set();});
+    new MutationObserver(()=>{this.applyStatic(false);}).observe(btn,{attributes:true,attributeFilter:["disabled","class"]});
+    new ResizeObserver(()=>{this.resize();}).observe(btn);
+    this.resize();
+  }
+  applyStatic(snap){
+    this.updateTargets();
+    if(snap) for(const s of [this.lift,this.sq,this.dis]) { s.x=s.t; s.v=0; }
+  }
+  updateTargets(){
+    const dis=this.btn.disabled, cl=this.btn.classList;
+    const h=!dis&&(this.hover||cl.contains("is-hover"));
+    const p=!dis&&(this.press||cl.contains("is-pressed"));
+    this.lift.t = p?0:(h?1:0);
+    this.sq.t   = p?1:0;
+    this.dis.t  = dis?1:0;
+    if(reduceMotion) for(const s of [this.lift,this.sq,this.dis]) { s.x=s.t; s.v=0; }
+    this.kick();
+  }
+  resize(){
+    const r=this.btn.getBoundingClientRect();
+    const dpr=Math.min(2.5,(window.devicePixelRatio||1)*1.25);
+    this.canvas.width=Math.max(1,Math.round(r.width*dpr));
+    this.canvas.height=Math.max(1,Math.round(r.height*dpr));
+    this.draw();
+  }
+  kick(){ if(!this.raf) this.raf=requestAnimationFrame(()=>this.step()); }
+  step(){
+    this.raf=0;
+    let moving=false;
+    // spring physics: on release it stretches slightly and settles like jelly
+    for(const [s,k,c] of [[this.lift,.16,.70],[this.sq,.30,.62],[this.dis,.2,.6]]){
+      s.v=(s.v+(s.t-s.x)*k)*c; s.x+=s.v;
+      if(Math.abs(s.v)>1e-4||Math.abs(s.t-s.x)>1e-4) moving=true; else {s.x=s.t;s.v=0;}
+    }
+    this.draw();
+    if(moving) this.kick();
+  }
+  draw(){
+    const gl=this.gl; if(!gl) return;
+    gl.viewport(0,0,this.canvas.width,this.canvas.height);
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(this.u.res,this.canvas.width,this.canvas.height);
+    gl.uniform1f(this.u.lift,this.lift.x);
+    gl.uniform1f(this.u.sq,this.sq.x);
+    gl.uniform1f(this.u.dis,this.dis.x);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+}
+
+window.initJellyHearts=(root=document)=>{
+  root.querySelectorAll(".jelly-heart:not([data-jelly-ready])").forEach(btn=>{
+    btn.dataset.jellyReady=""; new JellyHeart(btn);
+  });
+};
+initJellyHearts();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marshmallow Button</title>
+<style>
+  :root {
+    /* ---------- Palet ---------- */
+    --mm-pink:   #F7B5C9;
+    --mm-cream:  #FBF0E2;
+    --mm-yellow: #F8DD86;
+    --mm-blue:   #A8CDF0;
+    --mm-mint:   #B9E6CB;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    gap: 36px;
+    justify-items: center;
+    background: radial-gradient(circle at 50% 30%, #fffaf5, #f6ece6);
+    font-family: "Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  }
+
+  .row { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .note { color: #b08a98; font-size: 14px; }
+
+  /* =========================================================
+     MARSHMALLOW BUTTON — Cute UI Kit
+     ========================================================= */
+  .mm-btn {
+    /* Colour layers (cycled in order) */
+    --c1: var(--mm-pink);
+    --c2: var(--mm-cream);
+    --c3: var(--mm-yellow);
+    --c4: var(--mm-blue);
+
+    /* Size */
+    --mm-pad-y: 20px;
+    --mm-pad-x: 46px;
+    --mm-font: 20px;
+    --mm-text: #7a4a5e;
+
+    /* Materyal */
+    --mm-stripe: 30px;        /* layer thickness */
+    --mm-twist: 0.75;         /* spiral twist amount (0–1.2) */
+    --mm-seam: 0.26;          /* groove darkness between layers */
+    --mm-sheen: 0.42;         /* soft light on top of each layer */
+
+    /* Hareket — Hover */
+    --mm-hover-y: -3px;
+    --mm-hover-sx: 1.03;
+    --mm-hover-sy: 1.02;
+    --mm-hover-dur: 200ms;
+    --mm-hover-ease: cubic-bezier(.25, .8, .35, 1);
+
+    /* Hareket — Pressed */
+    --mm-press-y: 2px;
+    --mm-press-sx: 1.05;
+    --mm-press-sy: 0.88;
+    --mm-press-dur: 115ms;
+    --mm-press-ease: cubic-bezier(.3, 0, .4, 1);
+
+    /* Motion — release (single overshoot) */
+    --mm-over-sx: 0.975;
+    --mm-over-sy: 1.045;
+    --mm-release-dur: 420ms;
+
+    /* Shadow */
+    --mm-shadow-color: rgba(196, 116, 146, .42);
+
+    position: relative;
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  /* Body: colours, volume and label move together */
+  .mm-body {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: var(--mm-pad-y) var(--mm-pad-x);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--c2);
+    transform-origin: 50% 100%;
+    transform: translateY(0) scale(1, 1);
+    transition: transform var(--mm-hover-dur) var(--mm-hover-ease);
+    will-change: transform;
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.55),
+      inset 0 -3px 6px rgba(120,60,90,.14),
+      inset 0 0 0 1px rgba(150,90,110,.12);
+  }
+
+  .mm-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+
+  .mm-label {
+    position: relative;
+    z-index: 1;
+    display: block;
+    font-size: var(--mm-font);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: .02em;
+    color: var(--mm-text);
+    text-shadow: 0 1px 0 rgba(255,255,255,.8);
+    white-space: nowrap;
+  }
+
+  /* Contact shadow on the floor (scales independently of the body) */
+  .mm-shadow {
+    position: absolute;
+    z-index: 0;
+    left: 12%;
+    right: 12%;
+    bottom: -7px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--mm-shadow-color), transparent);
+    transform: scale(1, 1);
+    opacity: .85;
+    transition:
+      transform var(--mm-hover-dur) var(--mm-hover-ease),
+      opacity var(--mm-hover-dur) var(--mm-hover-ease);
+    pointer-events: none;
+  }
+
+  /* ---------- Hover ---------- */
+  @media (hover: hover) {
+    .mm-btn:hover .mm-body {
+      transform: translateY(var(--mm-hover-y)) scale(var(--mm-hover-sx), var(--mm-hover-sy));
+    }
+    .mm-btn:hover .mm-shadow {
+      transform: scale(1.08, 1.12);
+      opacity: 1;
+    }
+  }
+
+  /* ---------- Pressed ---------- */
+  .mm-btn.is-pressed .mm-body {
+    transform: translateY(var(--mm-press-y)) scale(var(--mm-press-sx), var(--mm-press-sy));
+    transition: transform var(--mm-press-dur) var(--mm-press-ease);
+  }
+  .mm-btn.is-pressed .mm-shadow {
+    transform: scale(.9, .7);
+    opacity: .6;
+    transition:
+      transform var(--mm-press-dur) var(--mm-press-ease),
+      opacity var(--mm-press-dur) var(--mm-press-ease);
+  }
+
+  /* ---------- Release: single spring ---------- */
+  .mm-btn.is-releasing .mm-body {
+    animation: mm-release-rest var(--mm-release-dur) both;
+  }
+  .mm-btn.is-releasing.to-hover .mm-body {
+    animation-name: mm-release-hover;
+  }
+  .mm-btn.is-releasing .mm-shadow {
+    transition:
+      transform var(--mm-release-dur) cubic-bezier(.3, 1.35, .5, 1),
+      opacity var(--mm-release-dur) ease;
+  }
+
+  @keyframes mm-release-rest {
+    0% {
+      transform: translateY(var(--mm-press-y)) scale(var(--mm-press-sx), var(--mm-press-sy));
+      animation-timing-function: cubic-bezier(.2, .7, .35, 1);
+    }
+    48% {
+      transform: translateY(-1px) scale(var(--mm-over-sx), var(--mm-over-sy));
+      animation-timing-function: cubic-bezier(.45, 0, .3, 1);
+    }
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+
+  @keyframes mm-release-hover {
+    0% {
+      transform: translateY(var(--mm-press-y)) scale(var(--mm-press-sx), var(--mm-press-sy));
+      animation-timing-function: cubic-bezier(.2, .7, .35, 1);
+    }
+    48% {
+      transform: translateY(calc(var(--mm-hover-y) - 1px)) scale(var(--mm-over-sx), var(--mm-over-sy));
+      animation-timing-function: cubic-bezier(.45, 0, .3, 1);
+    }
+    100% {
+      transform: translateY(var(--mm-hover-y)) scale(var(--mm-hover-sx), var(--mm-hover-sy));
+    }
+  }
+
+  .mm-btn:focus-visible { outline: none; }
+  .mm-btn:focus-visible .mm-body {
+    outline: 3px solid rgba(168,205,240,.95);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .mm-btn .mm-body,
+    .mm-btn:hover .mm-body,
+    .mm-btn.is-pressed .mm-body,
+    .mm-btn.is-releasing .mm-body {
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    .mm-btn .mm-shadow { transition: opacity 120ms linear !important; transform: none !important; }
+    .mm-btn.is-pressed .mm-shadow { opacity: .55; }
+    .mm-btn.is-pressed .mm-body { filter: brightness(.97); }
+  }
+
+  /* ---------- Varyantlar ---------- */
+  .mm-btn.mint {
+    --c1: var(--mm-yellow);
+    --c2: var(--mm-pink);
+    --c3: var(--mm-mint);
+    --c4: var(--mm-pink);
+  }
+  .mm-btn.sm { --mm-pad-y: 13px; --mm-pad-x: 30px; --mm-font: 15px; --mm-stripe: 21px; }
+  .mm-btn.lg { --mm-pad-y: 26px; --mm-pad-x: 64px; --mm-font: 26px; --mm-stripe: 40px; }
+</style>
+<style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}button:focus-visible,[role="slider"]:focus-visible{outline:3px solid #8b2860;outline-offset:5px}</style></head>
+<body>
+
+  <div class="row">
+    <button class="mm-btn"><span>Start</span></button>
+    <button class="mm-btn mint"><span>Explore</span></button>
+  </div>
+
+  <div class="row">
+    <button class="mm-btn sm"><span>Small</span></button>
+    <button class="mm-btn lg"><span>Large Button</span></button>
+    <button class="mm-btn mint sm"><span>Mint</span></button>
+  </div>
+
+  <p class="note">Hover to lift slightly. Press to squash, then release to spring back.</p>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  let uid = 0;
+
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  /* Helix wrapped around a horizontal capsule; seen from the front, x = x0 + p·asin(y/R).
+     Slanted in the middle, it curls behind the body at the top and bottom edges. */
+  function helixPoints(x0, p, R, steps = 22) {
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const yy = -1 + 2 * t;
+      pts.push([x0 + p * Math.asin(yy), R + yy * R]);
+    }
+    return pts;
+  }
+  const toD = pts => pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(2) + ' ' + q[1].toFixed(2)).join(' ');
+
+  function paint(btn) {
+    const body = btn.querySelector('.mm-body');
+    const svg  = btn.querySelector('.mm-svg');
+    const W = body.offsetWidth, H = body.offsetHeight;
+    if (!W || !H) return;
+
+    const cs = getComputedStyle(btn);
+    const colors = [1, 2, 3, 4].map(i => cs.getPropertyValue('--c' + i).trim());
+    const w     = parseFloat(cs.getPropertyValue('--mm-stripe')) || 30;
+    const twist = parseFloat(cs.getPropertyValue('--mm-twist')) || 0.75;
+    const seam  = parseFloat(cs.getPropertyValue('--mm-seam')) || 0.26;
+    const sheen = parseFloat(cs.getPropertyValue('--mm-sheen')) || 0.42;
+
+    const R = H / 2;
+    const p = R * twist;
+    const id = svg.dataset.id;
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.textContent = '';
+
+    const defs = el('defs', {}, svg);
+
+    const fSoft = el('filter', { id: id + 'b', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feGaussianBlur', { stdDeviation: (w * 0.14).toFixed(2) }, fSoft);
+    const fSeam = el('filter', { id: id + 's', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feGaussianBlur', { stdDeviation: (w * 0.07).toFixed(2) }, fSeam);
+
+    // Cylinder volume (soft light from above)
+    const gv = el('linearGradient', { id: id + 'v', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [[0, '#fff', .30], [.28, '#fff', 0], [.62, '#78405a', 0], [1, '#78405a', .24]]
+      .forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, gv));
+    // Rounded end caps
+    const gh = el('linearGradient', { id: id + 'h', x1: 0, y1: 0, x2: 1, y2: 0 }, defs);
+    const e = Math.min(.18, R / W * .9);
+    [[0, .16], [e, 0], [1 - e, 0], [1, .16]]
+      .forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#78405a', 'stop-opacity': a }, gh));
+
+    const g = el('g', {}, svg);   // clipping is handled by .mm-body's overflow:hidden
+    const bands  = el('g', {}, g);
+    const shades = el('g', { filter: `url(#${id}b)`, fill: 'none', 'stroke-linecap': 'round' }, g);
+    const seams  = el('g', { filter: `url(#${id}s)`, fill: 'none' }, g);
+
+    const start = -p * Math.PI / 2 - w * 2;
+    const end   = W + p * Math.PI / 2 + w * 2;
+    let k = 0;
+    for (let x0 = start; x0 < end; x0 += w, k++) {
+      const a = helixPoints(x0, p, R);
+      const b = helixPoints(x0 + w, p, R).reverse();
+      el('path', { d: toD(a) + ' ' + toD(b).replace('M', 'L') + ' Z', fill: colors[((k % 4) + 4) % 4] }, bands);
+
+      // Rounded ridge of each layer (light) and lower cheek (shadow)
+      el('path', { d: toD(helixPoints(x0 + w * .40, p, R)), stroke: '#fff', 'stroke-opacity': sheen, 'stroke-width': w * .34 }, shades);
+      el('path', { d: toD(helixPoints(x0 + w * .86, p, R)), stroke: '#78405a', 'stroke-opacity': .10, 'stroke-width': w * .26 }, shades);
+
+      // Soft groove between layers
+      el('path', { d: toD(a), stroke: '#78405a', 'stroke-opacity': seam, 'stroke-width': Math.max(1.2, w * .09) }, seams);
+    }
+
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: `url(#${id}v)` }, g);
+    el('rect', { x: 0, y: 0, width: W, height: H, fill: `url(#${id}h)` }, g);
+  }
+
+  function enhance(btn) {
+    if (btn.querySelector('.mm-body')) return;
+    const label = document.createElement('span');
+    label.className = 'mm-label';
+    label.textContent = btn.textContent.trim();
+    btn.textContent = '';
+
+    const shadow = document.createElement('span');
+    shadow.className = 'mm-shadow';
+    shadow.setAttribute('aria-hidden', 'true');
+
+    const body = document.createElement('span');
+    body.className = 'mm-body';
+    const svg = el('svg', { class: 'mm-svg', 'aria-hidden': 'true', focusable: 'false' });
+    svg.dataset.id = 'mm' + (++uid);
+    body.append(svg, label);
+    btn.append(shadow, body);
+
+    new ResizeObserver(() => paint(btn)).observe(body);
+    paint(btn);
+
+    /* ---- Durumlar ---- */
+    let pressed = false;
+
+    const press = () => {
+      if (pressed) return;
+      pressed = true;
+      btn.classList.remove('is-releasing', 'to-hover');
+      btn.classList.add('is-pressed');
+    };
+
+    const release = (toHover) => {
+      if (!pressed) return;
+      pressed = false;
+      btn.classList.remove('is-pressed');
+      btn.classList.toggle('to-hover', !!toHover);
+      void body.offsetWidth;                 // restart the animation cleanly
+      btn.classList.add('is-releasing');
+    };
+
+    body.addEventListener('animationend', () => {
+      btn.classList.remove('is-releasing', 'to-hover');
+    });
+
+    const canHover = matchMedia('(hover: hover)');
+
+    btn.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      press();
+    });
+    btn.addEventListener('pointerup', e => {
+      release(canHover.matches && e.pointerType === 'mouse' && btn.matches(':hover'));
+    });
+    btn.addEventListener('pointerleave', () => release(false));
+    btn.addEventListener('pointercancel', () => release(false));
+
+    btn.addEventListener('keydown', e => {
+      if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press();
+    });
+    btn.addEventListener('keyup', e => {
+      if (e.key === ' ' || e.key === 'Enter') release(btn.matches(':hover'));
+    });
+    btn.addEventListener('blur', () => release(false));
+  }
+
+  const init = () => document.querySelectorAll('.mm-btn').forEach(enhance);
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+  // Measurements may change once the font has loaded
+  document.fonts && document.fonts.ready.then(() =>
+    document.querySelectorAll('.mm-btn').forEach(b => b.querySelector('.mm-body') && paint(b)));
+})();
+</script>
+</body>
+</html>

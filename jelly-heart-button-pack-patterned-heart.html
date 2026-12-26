@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterned Heart Button</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff5fa}
+
+  .heart-btn{position:relative;width:280px;height:72px;border:none;padding:0;border-radius:999px;overflow:hidden;cursor:pointer;background:#ffc8df;
+    box-shadow:0 6px 0 #c2185b,0 12px 20px rgba(214,47,122,.35);
+    transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+  .heart-btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 #c2185b,0 16px 24px rgba(214,47,122,.4)}
+  .heart-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c2185b,0 4px 8px rgba(214,47,122,.3);transition-duration:.06s}
+  .heart-btn:focus-visible{outline:3px solid #ff5fa2;outline-offset:4px}
+
+  .heart-btn svg,.heart-btn .edge{position:absolute;inset:0;width:100%;height:100%}
+  /* 3D edge: deep pink below, thin white line on top */
+  .heart-btn .edge{border-radius:999px;box-shadow:inset 0 -6px 0 rgba(194,24,91,.55),inset 0 2px 0 rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(214,47,122,.5)}
+  /* Glossy top reflection */
+  .heart-btn .gloss{position:absolute;left:7%;right:7%;top:4px;height:44%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.1))}
+  /* Hover / click light sweep */
+  .heart-btn .shine{position:absolute;top:-10px;bottom:-10px;width:44px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg)}
+  .heart-btn .shine.go{animation:hb-sweep .6s ease-out}
+  @keyframes hb-sweep{to{left:340px}}
+
+  .heart-btn .lbl{position:relative;z-index:3;font-family:'Fredoka',system-ui,sans-serif;font-size:24px;font-weight:600;color:#fff;letter-spacing:.5px;
+    text-shadow:0 2px 0 #c2185b,0 0 8px rgba(194,24,91,.5)}
+
+  .heart-btn .st{transform-box:fill-box;transform-origin:center;animation:hb-twinkle 2.4s ease-in-out infinite}
+  @keyframes hb-twinkle{0%,100%{opacity:.35;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+
+  @media (prefers-reduced-motion: reduce){
+    .heart-btn .st,.heart-btn .shine.go{animation:none}
+  }
+</style>
+<style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}button:focus-visible,[role="slider"]:focus-visible{outline:3px solid #8b2860;outline-offset:5px}</style></head>
+<body>
+
+<button class="heart-btn" data-heart-btn>
+  <svg viewBox="0 0 280 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="hearts"></g>
+    <g class="stars" fill="#fff"></g>
+  </svg>
+  <div class="gloss"></div>
+  <div class="edge"></div>
+  <div class="shine"></div>
+  <span class="lbl">Start</span>
+</button>
+
+<script>
+document.querySelectorAll("[data-heart-btn]").forEach(btn => {
+  const ns = "http://www.w3.org/2000/svg";
+  // Heart shifted so its visual centre sits at (0,0)
+  const HEART = "M0,0.47 C-0.55,0.07 -0.62,-0.33 -0.3,-0.44 C-0.12,-0.5 0,-0.36 0,-0.24 C0,-0.36 0.12,-0.5 0.3,-0.44 C0.62,-0.33 0.55,0.07 0,0.47Z";
+  const N = 8;          // number of hearts
+  const MIN = 80;       // size of the innermost heart (surrounds the label)
+  const STEP = 30;      // band thickness
+  const SPEED = 0.005;  // flow speed
+  const CX = 140, CY = 36;
+  const COLORS = ["#ff5fa2", "#ffc8df"];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const g = btn.querySelector(".hearts"), els = [];
+  for (let i = N; i >= 0; i--) {
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", HEART);
+    g.appendChild(p);
+    els[i] = p;
+  }
+
+  let t = reduce ? 0.6 : 0, cyc = 0, last = performance.now();
+  function draw() {
+    for (let i = 0; i <= N; i++) {
+      const s = MIN + (i + t) * STEP, e = els[i];
+      e.setAttribute("transform", `translate(${CX},${CY}) scale(${s})`);
+      e.setAttribute("fill", COLORS[((i - cyc) % 2 + 2) % 2]);
+      e.setAttribute("opacity", i === 0 ? t : 1);   // the innermost heart fades in softly
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(50, now - last) / 16.7; last = now;
+    t += SPEED * dt;
+    while (t >= 1) { t -= 1; cyc ^= 1; }
+    draw();
+    requestAnimationFrame(frame);
+  }
+  reduce ? draw() : requestAnimationFrame(frame);
+
+  // 4 distinct star sparkles
+  const sg = btn.querySelector(".stars");
+  [[34,22,5.5],[244,20,4.5],[218,55,3.2],[64,54,3.5]].forEach(([x, y, r], k) => {
+    const el = document.createElementNS(ns, "path");
+    el.setAttribute("d", `M${x},${y-r*2} Q${x},${y} ${x+r*2},${y} Q${x},${y} ${x},${y+r*2} Q${x},${y} ${x-r*2},${y} Q${x},${y} ${x},${y-r*2}Z`);
+    el.setAttribute("class", "st");
+    el.style.animationDelay = (k * 0.6) + "s";
+    sg.appendChild(el);
+  });
+
+  // Light sweep on hover and click
+  const sh = btn.querySelector(".shine");
+  const sweep = () => { sh.classList.remove("go"); void sh.offsetWidth; sh.classList.add("go"); };
+  btn.addEventListener("mouseenter", sweep);
+  btn.addEventListener("click", sweep);
+});
+</script>
+</body>
+</html>

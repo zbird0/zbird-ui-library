@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pink Flame Button | ZBIRD</title>
+<style>
+  :root {
+    --pink-900: #c2185b;
+    --pink-700: #e8538a;
+    --pink-500: #f47aa6;
+    --pink-300: #f9a8c6;
+    --pink-100: #fde2ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh; min-height: 100svh; padding: 18px;
+    display: grid;
+    place-items: center;
+    background: #fff7fa;
+    font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  }
+
+  
+  .flame-btn {
+    position: relative;
+    margin-top: 90px;               
+    min-height: 52px; max-width: 100%; padding: 18px clamp(24px,7vw,46px); touch-action: manipulation;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--pink-300), var(--pink-500));
+    color: #45122a;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    cursor: pointer;
+    box-shadow:
+      0 0 0 4px #fff,
+      0 0 0 6px var(--pink-300),
+      0 10px 24px -6px rgba(232, 83, 138, .55),
+      inset 0 2px 0 rgba(255,255,255,.35);
+    transition: transform .16s ease;
+  }
+  @media (hover:hover) and (pointer:fine) { .flame-btn:hover { transform: translateY(-2px); } }
+  .flame-btn:active { transform: translateY(1px) scale(.98); }
+  .flame-btn:focus-visible { outline: 3px dashed var(--pink-900); outline-offset: 6px; }
+
+  
+  .flame {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 14px);      
+    width: 88px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(194, 24, 91, .25));
+  }
+  .flame svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  .flame .body, .flame .mid { transform-origin: 60px 132px; }
+  .flame .core { transform-origin: 60px 124px; }
+  .flame .spark { transform-box: fill-box; transform-origin: center; }
+  .flame-btn.is-playing .body { animation: flicker .52s ease-out both; }
+  .flame-btn.is-playing .mid { animation: flicker .48s ease-out reverse both; }
+  .flame-btn.is-playing .core { animation: flicker .38s ease-out both; }
+  .flame-btn.is-playing .spark { animation: twinkle .5s ease-out both; }
+
+  @keyframes flicker {
+    0%, 100% { transform: scale(1, 1) skewX(0deg); }
+    25%      { transform: scale(.97, 1.04) skewX(-2deg); }
+    50%      { transform: scale(1.02, .97) skewX(1.5deg); }
+    75%      { transform: scale(.98, 1.03) skewX(-1deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .25; transform: scale(.55); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flame *, .flame-btn { animation: none !important; transition: none !important; }
+    .flame-btn:hover,.flame-btn:active { transform: none; }
+  }
+@media (forced-colors:active) { .flame-btn { border: 2px solid ButtonText; } }
+</style>
+</head>
+<body>
+
+<button class="flame-btn" type="button">
+  <span class="flame" aria-hidden="true">
+    <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+      
+      <path class="body" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"
+        d="M60 6 C70 26 88 34 92 56 C96 40 104 36 108 30 C112 52 116 70 112 92 C108 118 88 134 60 134 C32 134 12 118 8 92 C4 72 10 56 16 46 C20 56 26 62 30 64 C28 44 40 22 60 6 Z"/>
+      
+      <path class="body" fill="#ef6f9c"
+        d="M60 6 C70 26 88 34 92 56 C96 40 104 36 108 30 C112 52 116 70 112 92 C108 118 88 134 60 134 C32 134 12 118 8 92 C4 72 10 56 16 46 C20 56 26 62 30 64 C28 44 40 22 60 6 Z"/>
+      
+      <path class="mid" fill="#f7a1c0"
+        d="M60 34 C68 52 82 60 82 82 C86 76 90 72 93 68 C98 92 90 122 60 126 C30 124 22 100 27 82 C31 88 36 92 40 92 C38 72 50 56 60 34 Z"/>
+      
+      <path class="core" fill="#fde2ec"
+        d="M60 64 C66 78 75 86 75 102 C75 116 68 124 60 124 C50 124 44 116 45 104 C46 92 56 84 60 64 Z"/>
+      
+      <path fill="#f7a1c0"
+        d="M60 116 C54 111 52 108 52 105 C52 102 54 100 56.5 100 C58 100 59.3 101 60 102.2 C60.7 101 62 100 63.5 100 C66 100 68 102 68 105 C68 108 66 111 60 116 Z"/>
+      
+      <path class="spark" fill="#fff" d="M44 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/>
+      <path class="spark" fill="#fff" d="M84 92 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/>
+      <path class="spark" fill="#fff" d="M22 96 l1.4 3.5 3.5 1.4 -3.5 1.4 -1.4 3.5 -1.4 -3.5 -3.5 -1.4 3.5 -1.4 Z"/>
+      <path class="spark" fill="#f47aa6" d="M2 40 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 Z"/>
+    </svg>
+  </span>
+  Get started
+</button>
+
+<script>
+  const button = document.querySelector('.flame-btn');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let reset;
+  button.addEventListener('click', () => {
+    if (reduced.matches) return;
+    if (button.classList.contains('is-playing')) {
+      for (const animation of button.getAnimations({ subtree: true })) {
+        if (animation instanceof CSSAnimation) {
+          animation.currentTime = 0;
+          animation.play();
+        }
+      }
+    } else {
+      button.classList.add('is-playing');
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => button.classList.remove('is-playing'), 560);
+  });
+</script>
+</body>
+</html>

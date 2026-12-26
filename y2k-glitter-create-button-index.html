@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y2K Glitter Create Button</title>
+<style>
+  :root { --bg1:#fdf2f8; --bg2:#eaf2ff; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; padding: 32px 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px;
+    background: radial-gradient(circle at 30% 20%, var(--bg1), var(--bg2));
+    font-family: system-ui, sans-serif;
+  }
+
+  
+  .glitter-btn {
+    --c1:#ffe3f1; --c2:#ffa6d2; --c3:#ff5fae; --c4:#ffb8de; --c5:#cde9ff;
+    --ring1:#ffd0e8; --ring2:#ff8cc6; --deep:rgba(205,30,115,.5); --glow:rgba(255,92,170,.45);
+    position: relative; isolation: isolate;
+    padding: 20px clamp(28px, 9vw, 60px) 26px;
+    min-height: 52px; max-width: 100%;
+    border: 0; border-radius: 999px; cursor: pointer;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 70% at 30% 8%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 45%),
+      radial-gradient(80% 60% at 85% 90%, rgba(205,233,255,.9) 0%, rgba(205,233,255,0) 60%),
+      linear-gradient(165deg, var(--c1) 0%, var(--c2) 30%, var(--c3) 58%, var(--c4) 82%, var(--c5) 100%);
+    box-shadow:
+      inset 0 4px 6px rgba(255,255,255,.95),
+      inset 0 -10px 18px var(--deep),
+      inset 0 0 0 3px rgba(255,255,255,.55),
+      0 0 0 5px var(--ring1),
+      0 0 0 8px var(--ring2),
+      0 0 0 10px rgba(255,255,255,.7),
+      0 16px 34px var(--glow);
+    touch-action: manipulation;
+  }
+  .glitter-btn:focus-visible { outline: 3px solid #74134a; outline-offset: 10px; }
+
+  
+
+  
+  .glitter-btn::before {
+    content: ""; position: absolute; z-index: 1; pointer-events: none;
+    left: 12%; right: 12%; top: 7%; height: 34%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,0));
+  }
+  
+  .glitter-sweep {
+    position: absolute; z-index: 2; pointer-events: none;
+    top: -50%; bottom: -50%; width: 30%; left: -40%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+    transform: skewX(-20deg);
+    opacity: 0;
+  }
+
+  
+  .glitter-btn .label {
+    position: relative; z-index: 3;
+    font-family: "Segoe Script", "Brush Script MT", Georgia, serif;
+    font-weight: 700;
+    font-size: 38px; line-height: 1; letter-spacing: .5px;
+    background: linear-gradient(180deg, #fff 0%, #ffd3ea 35%, #ff4ea3 55%, #ff7dbf 75%, #ffe0f0 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1.2px rgba(255,255,255,.9);
+    filter:
+      drop-shadow(0 0 1px #c81f74)
+      drop-shadow(0 2px 0 #ffb3d9)
+      drop-shadow(0 5px 6px rgba(170,20,95,.45));
+  }
+
+  
+  .glitter-dust {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background-image:
+      radial-gradient(circle, #fff 0 0.7px, transparent 1.6px),
+      radial-gradient(circle, #fff6 0 1px, transparent 2px),
+      radial-gradient(circle, #e7f5ff 0 0.6px, transparent 1.5px);
+    background-size: 13px 17px, 19px 23px, 11px 29px;
+    background-position: 0 0, 8px 5px, 3px 11px;
+    opacity: .6;
+  }
+  @media (forced-colors: active) {
+    .glitter-btn { border: 1px solid ButtonText; }
+    .glitter-btn .label { color: ButtonText; -webkit-text-stroke: 0; filter: none; }
+    .glitter-btn:focus-visible { outline-color: Highlight; }
+  }
+</style>
+</head>
+<body>
+
+  <button type="button" class="glitter-btn"><span class="glitter-dust" aria-hidden="true"></span><span class="glitter-sweep" aria-hidden="true"></span><span class="label">Create</span></button>
+
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('.glitter-btn').forEach(button => {
+    const sweep = button.querySelector('.glitter-sweep');
+    let press;
+    let shine;
+
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        press?.cancel();
+        shine?.cancel();
+      }
+    });
+
+    button.addEventListener('click', () => {
+      if (motion.matches || !button.animate) return;
+      press?.cancel();
+      shine?.cancel();
+
+      press = button.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(.96)', offset: .35 },
+        { transform: 'scale(1)' }
+      ], { duration: 160, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+
+      shine = sweep.animate([
+        { transform: 'translateX(0) skewX(-20deg)', opacity: 0 },
+        { opacity: 1, offset: .16 },
+        { opacity: .8, offset: .78 },
+        { transform: 'translateX(570%) skewX(-20deg)', opacity: 0 }
+      ], { duration: 280, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+    });
+  });
+</script>
+</body>
+</html>

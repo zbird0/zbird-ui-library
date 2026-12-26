@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelly Cow Button</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:#FFF1E6;background-image:radial-gradient(#F6C9D8 2px,transparent 2.5px);background-size:22px 22px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+
+.cow-wrap{position:relative;display:inline-block;padding:0 28px}
+.cow-wrap.wob{animation:cow-wob .7s cubic-bezier(.3,1.4,.5,1)}
+.cow-wrap:hover:not(.wob){animation:cow-idle 1.6s ease-in-out infinite}
+@keyframes cow-wob{0%{transform:scale(1,1)}20%{transform:scale(1.18,.8)}40%{transform:scale(.88,1.12)}58%{transform:scale(1.07,.94)}74%{transform:scale(.97,1.03)}88%{transform:scale(1.01,.99)}100%{transform:scale(1,1)}}
+@keyframes cow-idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+
+.cow-ear{position:absolute;z-index:0;top:22px;width:60px;height:38px;border-radius:55% 45% 50% 50%/60% 60% 40% 40%;
+  background:rgba(255,236,224,.75);border:1.5px solid rgba(255,255,255,.8);
+  box-shadow:0 8px 16px rgba(230,120,150,.25),inset 0 -6px 10px rgba(245,160,180,.45),inset 0 4px 6px rgba(255,255,255,.9);
+  transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.cow-ear::after{content:"";position:absolute;top:9px;bottom:9px;width:28px;border-radius:50%;background:rgba(255,130,170,.55);box-shadow:inset 0 2px 4px rgba(255,255,255,.6)}
+.cow-ear.l{left:0;transform-origin:right center;transform:rotate(18deg)}
+.cow-ear.l::after{left:8px}
+.cow-ear.r{right:0;transform-origin:left center;transform:rotate(-18deg)}
+.cow-ear.r::after{right:8px}
+.cow-wrap:hover .cow-ear.l{transform:rotate(2deg)}
+.cow-wrap:hover .cow-ear.r{transform:rotate(-2deg)}
+
+.cow-btn{position:relative;z-index:1;overflow:hidden;width:240px;height:136px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:1.5px solid rgba(255,255,255,.85);border-radius:60px 60px 52px 52px;
+  background:rgba(255,238,228,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  box-shadow:0 18px 30px rgba(230,120,150,.28),inset 0 -14px 24px rgba(245,150,175,.45),inset 0 10px 16px rgba(255,255,255,.85),inset 0 0 30px rgba(255,200,215,.5)}
+.cow-btn:focus-visible{outline:3px solid #D4537E;outline-offset:5px}
+
+.cow-glow{position:absolute;z-index:0;left:50%;top:52%;width:150px;height:90px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.7),rgba(255,255,255,0) 70%)}
+
+.cow-spot{position:absolute;z-index:1;border-radius:60% 40% 55% 45%/50% 60% 40% 50%;background:rgba(42,30,38,.72);filter:blur(.6px);
+  box-shadow:inset 0 3px 5px rgba(255,255,255,.25);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.cow-wrap:hover .cow-spot{transform:scale(1.08) rotate(-8deg)}
+
+.cow-hl{position:absolute;z-index:4;pointer-events:none;border-radius:50%;background:rgba(255,255,255,.9)}
+
+.cow-eye{position:absolute;z-index:2;top:36px;width:14px;height:17px;border-radius:50%;background:#2a1e26;box-shadow:inset 0 -2px 3px rgba(0,0,0,.4);transition:height .1s,top .1s}
+.cow-eye::after{content:"";position:absolute;width:5px;height:5px;top:3px;left:3px;background:#fff;border-radius:50%}
+.cow-btn.blink .cow-eye{height:3px;top:43px}
+.cow-btn.blink .cow-eye::after{display:none}
+
+.cow-blush{position:absolute;z-index:2;top:58px;width:24px;height:12px;border-radius:50%;background:rgba(255,120,165,.45);filter:blur(1.5px)}
+
+.cow-snout{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);width:132px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;gap:26px;
+  background:rgba(255,120,165,.6);border:1.5px solid rgba(255,255,255,.7);
+  box-shadow:0 6px 12px rgba(230,90,140,.3),inset 0 -8px 12px rgba(210,60,115,.35),inset 0 6px 10px rgba(255,220,232,.8);
+  transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.cow-snout::before{content:"";position:absolute;left:26px;top:7px;width:30px;height:9px;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-8deg)}
+.cow-btn:active .cow-snout{transform:translateX(-50%) scale(1.08,.84)}
+.cow-snout span{width:11px;height:17px;border-radius:50%;background:rgba(90,25,50,.8)}
+
+  pointer-events:none;animation:cow-up 1s ease-out forwards}
+@keyframes cow-up{to{transform:translate(-50%,-38px);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .cow-wrap,.cow-wrap.wob,.cow-wrap:hover:not(.wob){animation:none}
+  .cow-ear,.cow-spot,.cow-snout{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cow-wrap" id="cowWrap">
+  <span class="cow-ear l"></span>
+  <span class="cow-ear r"></span>
+  <button class="cow-btn" id="cowBtn" type="button" aria-label="Jelly cow button">
+    <span class="cow-glow"></span>
+    <span class="cow-spot" style="width:50px;height:42px;left:-14px;top:-12px"></span>
+    <span class="cow-spot" style="width:32px;height:36px;right:30px;top:-16px"></span>
+    <span class="cow-spot" style="width:44px;height:36px;right:-16px;top:56px"></span>
+    <span class="cow-spot" style="width:28px;height:24px;left:-10px;bottom:12px"></span>
+    <span class="cow-spot" style="width:18px;height:16px;left:76px;top:-6px"></span>
+    <span class="cow-spot" style="width:22px;height:18px;right:36px;bottom:-9px"></span>
+    <span class="cow-eye" style="left:80px"></span>
+    <span class="cow-eye" style="right:80px"></span>
+    <span class="cow-blush" style="left:48px"></span>
+    <span class="cow-blush" style="right:48px"></span>
+    <span class="cow-snout"><span></span><span></span></span>
+    <span class="cow-hl" style="left:30px;top:14px;width:42px;height:14px;transform:rotate(-18deg)"></span>
+    <span class="cow-hl" style="left:78px;top:12px;width:9px;height:9px"></span>
+    <span class="cow-hl" style="right:24px;bottom:30px;width:7px;height:7px;opacity:.7"></span>
+  </button>
+</div>
+
+<script>
+(function(){
+  const btn = document.getElementById('cowBtn');
+  const wrap = document.getElementById('cowWrap');
+  const blink = t => { btn.classList.add('blink'); setTimeout(() => btn.classList.remove('blink'), t); };
+
+  btn.addEventListener('click', () => {
+    wrap.classList.remove('wob');
+    void wrap.offsetWidth;
+    wrap.classList.add('wob');
+
+    blink(160);
+  });
+
+  wrap.addEventListener('animationend', e => {
+    if (e.animationName === 'cow-wob') wrap.classList.remove('wob');
+  });
+
+  setInterval(() => blink(140), 3500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leopard Button</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px;
+    background: radial-gradient(circle at 50% 40%, #2a0d1c 0%, #0b0408 70%);
+  }
+  .row { display: flex; gap: 44px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+  /* ---------- LEOPARD JELLY BUTTON ---------- */
+  .leo-btn {
+    position: relative; isolation: isolate;
+    padding: 20px 64px 26px;
+    border: 0; border-radius: 999px; cursor: pointer; overflow: hidden;
+    background-color: #ff8cc6;
+    background-image: var(--leo);
+    background-size: cover; background-position: center;
+    /* glossy tube edge */
+    box-shadow:
+      inset 0 5px 4px rgba(255,255,255,.85),
+      inset 0 -12px 18px rgba(90,0,40,.55),
+      inset 0 0 0 4px rgba(255,210,235,.55),
+      inset 0 0 18px rgba(255,255,255,.25),
+      0 0 0 4px #ffc3e1,
+      0 0 0 7px #d63c86,
+      0 0 0 9px rgba(255,255,255,.75),
+      0 0 26px rgba(255,80,170,.55),
+      0 18px 34px rgba(0,0,0,.6);
+    transition: transform .25s cubic-bezier(.3,1.6,.5,1), filter .25s;
+  }
+  .leo-btn:hover  { transform: translateY(-3px) scale(1.03); filter: brightness(1.06) saturate(1.1); }
+  .leo-btn:active { transform: translateY(2px) scale(.97); filter: brightness(.95); }
+  .leo-btn:focus-visible { outline: 3px dashed #ff8cc6; outline-offset: 10px; }
+
+  /* glass / jelly highlight */
+  .leo-btn::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+    background:
+      radial-gradient(70% 45% at 30% 12%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 42%, rgba(255,255,255,0) 70%, rgba(255,190,225,.35) 100%);
+  }
+  /* sliding light streak */
+  .leo-btn::after {
+    content: ""; position: absolute; z-index: 2; pointer-events: none;
+    top: -50%; bottom: -50%; width: 26%; left: -40%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent);
+    transform: skewX(-20deg);
+    animation: sweep 3.4s ease-in-out infinite;
+  }
+  @keyframes sweep { 0%,55% { left:-40%; } 100% { left:130%; } }
+
+  /* white-pink chrome label */
+  .leo-btn .label {
+    position: relative; z-index: 3;
+    font-family: "Pacifico", "Brush Script MT", cursive;
+    font-size: 38px; line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #ffe6f3 40%, #ffadd6 58%, #ffffff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1.4px #8a1347;
+    filter:
+      drop-shadow(0 0 1px #5c0a2f)
+      drop-shadow(0 3px 0 #b3245f)
+      drop-shadow(0 6px 7px rgba(40,0,20,.6));
+  }
+
+  /* ---------- BLACK TUBE + LEOPARD LABEL variant ---------- */
+  .leo-btn.dark {
+    background: linear-gradient(180deg, #3a1428 0%, #14060d 55%, #2b0d1d 100%);
+  }
+  .leo-btn.dark .label {
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 45%),
+      var(--leo);
+    background-size: cover, cover;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-stroke: 1.6px #ffd2ea;
+    filter:
+      drop-shadow(0 0 2px #ff6fb5)
+      drop-shadow(0 3px 0 #ffb3d9)
+      drop-shadow(0 6px 10px rgba(255,60,150,.45));
+  }
+
+  .leo-btn.sm { padding: 12px 38px 16px; }
+  .leo-btn.sm .label { font-size: 24px; }
+
+  /* sparkle */
+  .spark {
+    position: absolute; z-index: 4; pointer-events: none; color: #fff;
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ff8cc6);
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+  .spark svg { width: 100%; height: 100%; display: block; }
+  @keyframes twinkle {
+    0%,100% { transform: scale(0) rotate(0); opacity: 0; }
+    50%     { transform: scale(1) rotate(45deg); opacity: 1; }
+  }
+</style>
+<style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}button:focus-visible,[role="slider"]:focus-visible{outline:3px solid #8b2860;outline-offset:5px}</style></head>
+<body>
+
+  <button class="leo-btn"><span class="label">Create</span></button>
+
+  <div class="row">
+    <button class="leo-btn dark"><span class="label">Save</span></button>
+    <button class="leo-btn sm"><span class="label">Share</span></button>
+  </div>
+
+<script>
+/* ---- Generate the pink leopard pattern (canvas -> image) ---- */
+function leopardTexture(W = 520, H = 260) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const R = (a, b) => a + Math.random() * (b - a);
+
+  // base: pink tones
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#ffb3d9'); bg.addColorStop(.5, '#ff86c2'); bg.addColorStop(1, '#ffa6d1');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // light spots
+  for (let i = 0; i < 25; i++) {
+    const x = R(0, W), y = R(0, H), r = R(20, 60);
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, 'rgba(255,220,238,.55)'); rg.addColorStop(1, 'rgba(255,220,238,0)');
+    g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // irregular spot painter
+  function blob(x, y, rx, ry, rot, color) {
+    const pts = 9, arr = [];
+    for (let i = 0; i < pts; i++) {
+      const a = (i / pts) * Math.PI * 2, k = R(.7, 1.15);
+      arr.push([Math.cos(a) * rx * k, Math.sin(a) * ry * k]);
+    }
+    g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = color; g.beginPath();
+    for (let i = 0; i < pts; i++) {
+      const p = arr[i], n = arr[(i + 1) % pts];
+      const mx = (p[0] + n[0]) / 2, my = (p[1] + n[1]) / 2;
+      if (i === 0) g.moveTo(mx, my); else g.quadraticCurveTo(p[0], p[1], mx, my);
+    }
+    const p0 = arr[0], p1 = arr[1];
+    g.quadraticCurveTo(p0[0], p0[1], (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2);
+    g.fill(); g.restore();
+  }
+
+  const DARK = ['#6e0f3a', '#7d1544', '#5c0b30'];
+  // rozetler
+  const count = Math.round(W * H / 2600);
+  for (let i = 0; i < count; i++) {
+    const x = R(-10, W + 10), y = R(-10, H + 10), s = R(9, 17);
+    blob(x, y, s * .8, s * .6, R(0, 3), '#d9408a');          // inner fill (deep pink)
+    const parts = 3 + (Math.random() * 3 | 0), start = R(0, 6.28);
+    for (let j = 0; j < parts; j++) {
+      if (Math.random() < .15) continue;                       // light rosette gaps
+      const a = start + (j / parts) * 6.28;
+      blob(x + Math.cos(a) * s, y + Math.sin(a) * s * .8, R(4, 7.5), R(2.5, 4.5), a + 1.57,
+           DARK[(Math.random() * DARK.length) | 0]);
+    }
+  }
+  // small speckles
+  for (let i = 0; i < count * 1.2; i++)
+    blob(R(0, W), R(0, H), R(1.5, 4), R(1.2, 3), R(0, 3), DARK[(Math.random() * DARK.length) | 0]);
+
+  return c.toDataURL('image/png');
+}
+
+document.documentElement.style.setProperty('--leo', `url(${leopardTexture()})`);
+
+/* ---- sparkles ---- */
+const STAR = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>';
+document.querySelectorAll('.leo-btn').forEach(btn => {
+  [[7,16],[90,12],[80,76],[16,78]].forEach(([x, y], i) => {
+    const s = document.createElement('span');
+    s.className = 'spark'; s.innerHTML = STAR;
+    const sz = 9 + Math.random() * 8;
+    Object.assign(s.style, { left: x + '%', top: y + '%', width: sz + 'px', height: sz + 'px',
+                             animationDelay: (i * .6) + 's' });
+    btn.appendChild(s);
+  });
+});
+</script>
+</body>
+</html>

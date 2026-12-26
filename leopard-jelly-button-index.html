@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leopard Jelly Button</title>
+<style>
+  body {
+    margin: 0; min-height: 100vh;
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 40%, #2a0d0d, #0c0505 70%);
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  }
+
+  .leo-btn {
+    position: relative;
+    width: 270px; height: 80px;
+    padding: 0; border: none; cursor: pointer;
+    border-radius: 40px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #2a0606;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow:
+      /* jelly volume */
+      inset 0 -10px 18px rgba(40,0,0,.75),
+      inset 0 8px 14px rgba(255,210,170,.35),
+      inset 0 0 0 2px rgba(255,200,120,.35),
+      /* floor shadow + coloured glow */
+      0 14px 22px -6px rgba(0,0,0,.7),
+      0 6px 30px rgba(190,30,30,.45);
+    transition: box-shadow .3s ease, filter .3s ease;
+    animation: idle 3.2s ease-in-out infinite;
+  }
+  .leo-btn:hover { filter: brightness(1.08) saturate(1.1); }
+  .leo-btn:focus-visible { outline: 3px solid #ffd9a0; outline-offset: 6px; }
+
+  /* squash when pressed */
+  .leo-btn:active {
+    animation: none;
+    transform: scale(1.06, .9);
+    transition: transform .08s ease-out;
+  }
+  /* jelly wobble on release */
+  .leo-btn.wobble { animation: jelly .7s cubic-bezier(.3,1.4,.5,1); }
+
+  @keyframes jelly {
+    0%   { transform: scale(1.06, .9); }
+    25%  { transform: scale(.94, 1.08); }
+    45%  { transform: scale(1.04, .95); }
+    65%  { transform: scale(.98, 1.02); }
+    85%  { transform: scale(1.01, .995); }
+    100% { transform: scale(1, 1); }
+  }
+  @keyframes idle {
+    0%,100% { transform: scale(1, 1); }
+    50%     { transform: scale(1.015, .985); }
+  }
+
+  /* Pattern */
+  .leo-btn svg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: -3;
+  }
+
+  /* Jelly volume: darker edges, depth at the bottom */
+  .leo-btn .depth {
+    position: absolute; inset: 0; z-index: -2;
+    border-radius: inherit; pointer-events: none;
+    box-shadow:
+      inset 0 -14px 20px rgba(30,0,0,.8),
+      inset 0 10px 16px rgba(255,215,180,.3),
+      inset 12px 0 18px rgba(30,0,0,.45),
+      inset -12px 0 18px rgba(30,0,0,.45),
+      inset 0 0 0 2px rgba(255,200,130,.4);
+    background: radial-gradient(ellipse 60% 55% at 50% 75%, rgba(255,120,90,.18), transparent 70%);
+  }
+
+  /* Jelly gloss: bright reflection on top */
+  .leo-btn::before {
+    content: ""; position: absolute; z-index: -1;
+    left: 9%; right: 9%; top: 5px; height: 42%;
+    border-radius: 40px 40px 60px 60px / 30px 30px 18px 18px;
+    background: linear-gradient(to bottom,
+      rgba(255,255,255,.75), rgba(255,240,225,.18) 70%, transparent);
+    pointer-events: none;
+  }
+
+  /* Sliding sparkle */
+  .leo-btn::after {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background: linear-gradient(110deg,
+      transparent 35%, rgba(255,240,200,.4) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform .9s ease;
+  }
+  .leo-btn:hover::after { transform: translateX(120%); }
+
+  /* Label */
+  .leo-btn span {
+    position: relative;
+    font-size: 26px; font-weight: 800;
+    letter-spacing: .06em;
+    color: #fff6e4;
+    text-shadow:
+      0 2px 0 rgba(90,0,0,.9),
+      0 3px 6px rgba(0,0,0,.8),
+      0 0 14px rgba(0,0,0,.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leo-btn, .leo-btn.wobble { animation: none; }
+  }
+</style>
+<style>@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}button:focus-visible,[role="slider"]:focus-visible{outline:3px solid #8b2860;outline-offset:5px}</style></head>
+<body>
+
+<button class="leo-btn" type="button">
+  <svg aria-hidden="true">
+    <filter id="leoGlitter" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <!-- 1) Organic spot noise -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="11" result="noise"/>
+      <feComponentTransfer in="noise" result="stretch">
+        <feFuncR type="linear" slope="3" intercept="-1"/>
+      </feComponentTransfer>
+      <feColorMatrix in="stretch" type="matrix"
+        values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="gray"/>
+
+      <!-- 2) Split into bands: burgundy centre → black ring → gold web -->
+      <feComponentTransfer in="gray" result="leopard">
+        <feFuncR type="discrete" tableValues="0.58 0.55 0.50 0.42 0.02 0.02 0.02 0.02 0.80 0.88 0.88 0.88"/>
+        <feFuncG type="discrete" tableValues="0.03 0.03 0.03 0.02 0.01 0.01 0.01 0.01 0.50 0.57 0.57 0.57"/>
+        <feFuncB type="discrete" tableValues="0.04 0.04 0.04 0.03 0.01 0.01 0.01 0.01 0.14 0.18 0.18 0.18"/>
+      </feComponentTransfer>
+
+      <!-- 3) Gold area mask -->
+      <feColorMatrix in="leopard" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4 0 0 -1" result="goldMask"/>
+
+      <!-- 4) Glitter grains -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="grain">
+        <animate attributeName="baseFrequency" values="0.9;0.93;0.9" dur="1.6s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feColorMatrix in="grain" type="matrix"
+        values="0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.6  14 0 0 0 -8.6" result="sparkle"/>
+      <feGaussianBlur in="sparkle" stdDeviation="0.6" result="sparkleGlow"/>
+      <feMerge result="sparkles">
+        <feMergeNode in="sparkleGlow"/>
+        <feMergeNode in="sparkle"/>
+      </feMerge>
+      <feComposite in="sparkles" in2="goldMask" operator="in" result="goldSparkles"/>
+
+      <!-- 5) Subtle tone variation inside the gold -->
+      <feColorMatrix in="grain" type="matrix"
+        values="0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0 0.05  1.4 0 0 0 -0.55" result="tone"/>
+      <feComposite in="tone" in2="goldMask" operator="in" result="goldTone"/>
+
+      <feMerge>
+        <feMergeNode in="leopard"/>
+        <feMergeNode in="goldTone"/>
+        <feMergeNode in="goldSparkles"/>
+      </feMerge>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#leoGlitter)"/>
+  </svg>
+  <i class="depth" aria-hidden="true"></i>
+  <span>Explore</span>
+</button>
+
+<script>
+  document.querySelectorAll('.leo-btn').forEach(btn => {
+    btn.addEventListener('pointerup', () => {
+      btn.classList.remove('wobble');
+      void btn.offsetWidth;          // restart the animation
+      btn.classList.add('wobble');
+    });
+    btn.addEventListener('animationend', e => {
+      if (e.animationName === 'jelly') btn.classList.remove('wobble');
+    });
+  });
+</script>
+</body>
+</html>
