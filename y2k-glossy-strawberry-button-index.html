@@ -1,70 +1,141 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Y2K Glossy Strawberry Button | ZBIRD</title>
-<style>
-  body { margin: 0; padding: 2rem 1.25rem; font-family: system-ui, sans-serif; }
-  main { display: grid; place-items: center; padding: 3rem 1.25rem; border-radius: 12px; background: #ffe8f1; }
-  .strawberry { position: relative; display: grid; place-items: center; width: 100%; max-width: 250px; min-height: 48px; aspect-ratio: 250 / 76; padding: 0; border: 0; border-radius: 999px; background: #b00826; color: white; cursor: pointer; touch-action: manipulation; box-shadow: 0 10px 24px #d7142e59, 0 3px 6px #96001e40; font: 800 1.125rem system-ui, sans-serif; }
-  .strawberry svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .strawberry span { position: relative; margin-top: 0.5em; text-shadow: 0 1px 3px #600012, 0 1px 2px #600012; }
-  .strawberry:focus-visible { outline: 3px solid #801339; outline-offset: 5px; }
-</style>
-</head>
-<body>
-<main aria-label="Strawberry button demo">
-<button type="button" class="strawberry" aria-label="Add to cart">
-<svg viewBox="0 0 250 76" aria-hidden="true">
-<defs>
-<linearGradient id="zb-strawberry-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A6E"></stop><stop offset=".55" stop-color="#E8142F"></stop><stop offset="1" stop-color="#B00826"></stop></linearGradient>
-<linearGradient id="zb-strawberry-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF29A"></stop><stop offset="1" stop-color="#11A23A"></stop></linearGradient>
-<linearGradient id="zb-strawberry-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
-<radialGradient id="zb-strawberry-shade" cx=".5" cy="1.1" r=".75"><stop offset="0" stop-color="#6E0018" stop-opacity=".45"></stop><stop offset="1" stop-color="#6E0018" stop-opacity="0"></stop></radialGradient>
-<clipPath id="zb-strawberry-pill"><rect width="250" height="76" rx="38"></rect></clipPath>
-</defs>
-<g clip-path="url(#zb-strawberry-pill)">
-<rect width="250" height="76" fill="url(#zb-strawberry-red)"></rect>
-<path transform="scale(1.042 1)" fill="url(#zb-strawberry-leaf)" d="M0 0H240V22Q234 32 226 24Q216 12 204 16Q196 19 194 30Q190 37 183 27Q172 10 158 15Q150 18 148 31Q144 38 137 27Q126 8 110 15Q102 19 100 29Q96 36 89 26Q78 10 64 15Q56 18 54 30Q50 37 43 27Q32 11 20 17Q12 21 10 28Q6 33 0 26Z"></path>
-<g fill="#FFE3EA"><ellipse cx="30" cy="50" rx="2" ry="3.2"></ellipse><ellipse cx="54" cy="64" rx="2" ry="3.2"></ellipse><ellipse cx="82" cy="52" rx="2" ry="3.2"></ellipse><ellipse cx="102" cy="68" rx="2" ry="3.2"></ellipse><ellipse cx="152" cy="68" rx="2" ry="3.2"></ellipse><ellipse cx="176" cy="50" rx="2" ry="3.2"></ellipse><ellipse cx="200" cy="64" rx="2" ry="3.2"></ellipse><ellipse cx="222" cy="50" rx="2" ry="3.2"></ellipse></g>
-<rect width="250" height="76" fill="url(#zb-strawberry-shade)"></rect>
-<rect x="22" y="5" width="206" height="26" rx="13" fill="url(#zb-strawberry-gloss)"></rect>
-<circle cx="216" cy="58" r="3" fill="#fff" fill-opacity=".8"></circle>
-<circle cx="226" cy="52" r="1.6" fill="#fff" fill-opacity=".7"></circle>
-</g>
-<rect x=".75" y=".75" width="248.5" height="74.5" rx="37.25" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"></rect>
-</svg>
-<span aria-hidden="true">Add to cart</span>
-</button>
-</main>
-<script>
-  const button = document.querySelector('.strawberry');
-  const label = button.querySelector('span');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let bounce;
-  let reset;
-
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) bounce?.cancel();
-  });
-
-  button.addEventListener('click', () => {
-    bounce?.cancel();
-    if (!reducedMotion.matches) {
-      bounce = button.animate([
-        { transform: 'scale(1)' },
-        { transform: 'scale(1.12, 0.88)', offset: 0.28 },
-        { transform: 'scale(0.94, 1.07)', offset: 0.56 },
-        { transform: 'scale(1.025, 0.98)', offset: 0.78 },
-        { transform: 'scale(1)' }
-      ], { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-    }
-
-    label.textContent = 'Added!';
-    clearTimeout(reset);
-    reset = setTimeout(() => { label.textContent = 'Add to cart'; }, 1200);
-  });
-</script>
-</body>
-</html>
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Y2K Glossy Strawberry Button | ZBIRD</title>
+
+<style>
+
+  body { margin: 0; padding: 2rem 1.25rem; font-family: system-ui, sans-serif; }
+
+  main { display: grid; place-items: center; padding: 3rem 1.25rem; border-radius: 12px; background: #ffe8f1; }
+
+  .strawberry { position: relative; display: grid; place-items: center; width: 100%; max-width: 250px; min-height: 48px; aspect-ratio: 250 / 76; padding: 0; border: 0; border-radius: 999px; background: #b00826; color: white; cursor: pointer; touch-action: manipulation; box-shadow: 0 10px 24px #d7142e59, 0 3px 6px #96001e40; font: 800 1.125rem system-ui, sans-serif; }
+
+  .strawberry svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .strawberry span { position: relative; margin-top: 0.5em; text-shadow: 0 1px 3px #600012, 0 1px 2px #600012; }
+
+  .strawberry:focus-visible { outline: 3px solid #801339; outline-offset: 5px; }
+
+html,body{margin:0;padding:0;min-height:100%;background:radial-gradient(ellipse at 50% 46%,#fff7e8,#ffe7cc)}main{min-height:100vh;display:grid;place-items:center}.strawberry > span{visibility:hidden}
+</style>
+
+</head>
+
+<body>
+
+<main aria-label="Strawberry button demo">
+
+<button type="button" class="strawberry" aria-label="Add to cart">
+
+<svg viewBox="0 0 250 76" aria-hidden="true">
+
+<defs>
+
+<linearGradient id="zb-strawberry-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A6E"></stop><stop offset=".55" stop-color="#E8142F"></stop><stop offset="1" stop-color="#B00826"></stop></linearGradient>
+
+<linearGradient id="zb-strawberry-leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF29A"></stop><stop offset="1" stop-color="#11A23A"></stop></linearGradient>
+
+<linearGradient id="zb-strawberry-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+
+<radialGradient id="zb-strawberry-shade" cx=".5" cy="1.1" r=".75"><stop offset="0" stop-color="#6E0018" stop-opacity=".45"></stop><stop offset="1" stop-color="#6E0018" stop-opacity="0"></stop></radialGradient>
+
+<clipPath id="zb-strawberry-pill"><rect width="250" height="76" rx="38"></rect></clipPath>
+
+</defs>
+
+<g clip-path="url(#zb-strawberry-pill)">
+
+<rect width="250" height="76" fill="url(#zb-strawberry-red)"></rect>
+
+<path transform="scale(1.042 1)" fill="url(#zb-strawberry-leaf)" d="M0 0H240V22Q234 32 226 24Q216 12 204 16Q196 19 194 30Q190 37 183 27Q172 10 158 15Q150 18 148 31Q144 38 137 27Q126 8 110 15Q102 19 100 29Q96 36 89 26Q78 10 64 15Q56 18 54 30Q50 37 43 27Q32 11 20 17Q12 21 10 28Q6 33 0 26Z"></path>
+
+<g fill="#FFE3EA"><ellipse cx="30" cy="50" rx="2" ry="3.2"></ellipse><ellipse cx="54" cy="64" rx="2" ry="3.2"></ellipse><ellipse cx="82" cy="52" rx="2" ry="3.2"></ellipse><ellipse cx="102" cy="68" rx="2" ry="3.2"></ellipse><ellipse cx="152" cy="68" rx="2" ry="3.2"></ellipse><ellipse cx="176" cy="50" rx="2" ry="3.2"></ellipse><ellipse cx="200" cy="64" rx="2" ry="3.2"></ellipse><ellipse cx="222" cy="50" rx="2" ry="3.2"></ellipse></g>
+
+<rect width="250" height="76" fill="url(#zb-strawberry-shade)"></rect>
+
+<rect x="22" y="5" width="206" height="26" rx="13" fill="url(#zb-strawberry-gloss)"></rect>
+
+<circle cx="216" cy="58" r="3" fill="#fff" fill-opacity=".8"></circle>
+
+<circle cx="226" cy="52" r="1.6" fill="#fff" fill-opacity=".7"></circle>
+
+</g>
+
+<rect x=".75" y=".75" width="248.5" height="74.5" rx="37.25" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"></rect>
+
+</svg>
+
+<span aria-hidden="true">Add to cart</span>
+
+</button>
+
+</main>
+
+<script>
+
+  const button = document.querySelector('.strawberry');
+
+  const label = button.querySelector('span');
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let bounce;
+
+  let reset;
+
+
+
+  reducedMotion.addEventListener('change', () => {
+
+    if (reducedMotion.matches) bounce?.cancel();
+
+  });
+
+
+
+  button.addEventListener('click', () => {
+
+    bounce?.cancel();
+
+    if (!reducedMotion.matches) {
+
+      bounce = button.animate([
+
+        { transform: 'scale(1)' },
+
+        { transform: 'scale(1.12, 0.88)', offset: 0.28 },
+
+        { transform: 'scale(0.94, 1.07)', offset: 0.56 },
+
+        { transform: 'scale(1.025, 0.98)', offset: 0.78 },
+
+        { transform: 'scale(1)' }
+
+      ], { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+
+    }
+
+
+
+    label.textContent = 'Added!';
+
+    clearTimeout(reset);
+
+    reset = setTimeout(() => { label.textContent = 'Add to cart'; }, 1200);
+
+  });
+
+</script>
+
+</body>
+
+</html>
+

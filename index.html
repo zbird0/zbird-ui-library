@@ -16,6 +16,7 @@ header{border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;alig
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art img{transition:none}}
 .feature{width:100%;height:clamp(235px,32vw,390px)}.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(255px,31%,390px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:#a45e80 var(--ink)}.grid article{scroll-snap-align:start}.controls{display:flex;gap:8px}.controls button{border:1px solid var(--line);background:var(--panel);color:var(--cream);border-radius:50%;width:44px;height:44px;font-size:21px;cursor:pointer}.controls button:hover{background:var(--pink);color:var(--ink)}.controls button:focus-visible,.grid:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 @media(max-width:560px){.grid{grid-auto-columns:84%}} 
+.art-demo{width:100%;aspect-ratio:1.42;border:0;}
 </style>
 </head>
 <body>
@@ -29,7 +30,7 @@ header{border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;alig
     <div class="gallery-label"><strong id="gallery-title">Button collection</strong><div class="controls"><button type="button" data-move="-1" aria-label="Previous buttons">←</button><button type="button" data-move="1" aria-label="Next buttons">→</button></div></div>
     <div class="grid" tabindex="0" aria-label="Swipe or scroll to browse buttons">
     <article id="y2k-glossy-bee-button">
-      <a class="art" href="y2k-glossy-bee-button-bee-button.html" aria-label="Try Y2K Glossy Bee Button"><img src="y2k-glossy-bee-button-preview.png" alt="" loading="lazy" decoding="async"></a>
+      <iframe class="art art-demo" title="Glossy Bee Button interactive preview" src="y2k-glossy-bee-button-bee-button.html" loading="lazy"></iframe>
       <div class="details">
         <h2>Y2K Glossy Bee Button</h2>
         <div class="actions">
@@ -139,7 +140,7 @@ header{border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;alig
       </div>
     </article>
     <article id="y2k-glossy-strawberry-button">
-      <a class="art" href="y2k-glossy-strawberry-button-index.html" aria-label="Try Y2K Glossy Strawberry Button"><img src="y2k-glossy-strawberry-button-preview.png" alt="" loading="lazy" decoding="async"></a>
+      <iframe class="art art-demo" title="Glossy Strawberry Button interactive preview" src="y2k-glossy-strawberry-button-index.html" loading="lazy"></iframe>
       <div class="details">
         <h2>Y2K Glossy Strawberry Button</h2>
         <div class="actions">
