@@ -1,4 +1,89 @@
-<div class="zbird-chick" data-peep="cheep cheep">
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Y2K Glossy Chick Button | ZBIRD</title>
+<style>
+body{margin:0;background:#fff3e2;color:#421f30;font-family:system-ui}main{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding-inline:18px;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}header{position:absolute;top:14px;left:18px}a{color:inherit}h1{font:clamp(22px,4vw,40px) Georgia,serif;margin:0}.embed header,.embed h1{display:none}.embed main{min-height:100svh}.embed body{background:radial-gradient(ellipse at 50% 36%,#fffae8,#f8c687)}[class^="zbird-"]{max-width:100%}
+.zbird-chick { container-type: inline-size; width: min(100%, var(--chick-width, 324px)); }
+.zbird-chick *, .zbird-chick *::before, .zbird-chick *::after { box-sizing: border-box; }
+.zbird-chick .zbird-chick-wrap {position:relative;display:grid;justify-content:center;padding:52em 0 24em;font-size:calc(100cqi / 324);line-height:1;direction:ltr;isolation:isolate}
+
+.zbird-chick /* Body + wings + fuzz in one group: they move together */
+.zbird-chick-grp {position:relative;width:260em;height:108em;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+@media (hover: hover) { .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-grp {transform:translateY(-4em) scale(1.03)} }
+.zbird-chick .zbird-chick-grp:has(.zbird-chick-btn:active) {transform:scale(.94,.9)}
+
+.zbird-chick .zbird-chick-tuft {position:absolute;z-index:2;top:-22em;left:50%;transform:translateX(-50%);width:38em;height:30em;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.zbird-chick .zbird-chick-tuft span {position:absolute;bottom:0;width:13em;border-radius:50% 50% 40% 40%;
+  background:radial-gradient(ellipse at 40% 30%,#FFF6B8,#FFD43B 60%,#F5B700);box-shadow:0 0 0 2em rgba(255,255,255,.6)}
+.zbird-chick .zbird-chick-tuft span:nth-child(1) {left:2em;height:19em;transform:rotate(-28deg);transform-origin:bottom center}
+.zbird-chick .zbird-chick-tuft span:nth-child(2) {left:12em;height:27em}
+.zbird-chick .zbird-chick-tuft span:nth-child(3) {right:2em;height:19em;transform:rotate(28deg);transform-origin:bottom center}
+@media (hover: hover) { .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-tuft {transform:translateX(-50%) rotate(-6deg)} }
+
+.zbird-chick .zbird-chick-wing {position:absolute;z-index:0;top:34em;width:44em;height:48em;
+  background:radial-gradient(ellipse at 40% 30%,#FFF7C2 0%,#FFD84A 55%,#F2B400 100%);
+  box-shadow:0 6em 12em rgba(230,160,40,.28),0 0 0 2em rgba(255,255,255,.6),inset 0 -5em 8em rgba(220,140,0,.35)}
+.zbird-chick .zbird-chick-wing.l {left:-26em;border-radius:70% 30% 40% 60%/60% 40% 60% 40%;transform-origin:85% 15%;transform:rotate(10deg)}
+.zbird-chick .zbird-chick-wing.r {right:-26em;border-radius:30% 70% 60% 40%/40% 60% 40% 60%;transform-origin:15% 15%;transform:rotate(-10deg)}
+@media (hover: hover) { .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-wing.l { transform: rotate(22deg); } }
+.zbird-chick .zbird-chick-wrap.flap .zbird-chick-wing.l {animation:zbird-chick-fl .3s ease-in-out 2 alternate}
+@media (hover: hover) { .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-wing.r { transform: rotate(-22deg); } }
+.zbird-chick .zbird-chick-wrap.flap .zbird-chick-wing.r {animation:zbird-chick-fr .3s ease-in-out 2 alternate}
+@keyframes zbird-chick-fl{from{transform:rotate(10deg)}to{transform:rotate(32deg)}}
+@keyframes zbird-chick-fr{from{transform:rotate(-10deg)}to{transform:rotate(-32deg)}}
+
+.zbird-chick .zbird-chick-btn {position:absolute;inset:0;z-index:1;overflow:hidden;width:260em;height:108em;padding:0;border:none;border-radius:54em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(ellipse at 50% 12%,#FFFDE8 0%,#FFF09A 35%,#FFD94D 75%,#F7C21F 100%);
+  box-shadow:0 14em 28em rgba(230,160,40,.38),0 0 0 3em rgba(255,255,255,.75),inset 0 -8em 16em rgba(230,150,0,.35),inset 0 6em 10em rgba(255,255,255,.9)}
+.zbird-chick .zbird-chick-btn:focus-visible {outline:3em solid #BA7517;outline-offset:5em}
+
+.zbird-chick .zbird-chick-gloss {position:absolute;z-index:5;left:36em;right:36em;top:5em;height:30em;border-radius:50%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
+.zbird-chick .zbird-chick-shine {position:absolute;z-index:5;right:30em;top:42em;width:8em;height:8em;border-radius:50%;background:rgba(255,255,255,.85);pointer-events:none}
+
+.zbird-chick .zbird-chick-eye {position:absolute;z-index:3;top:26em;width:13em;height:24em;border-radius:7em;
+  background:linear-gradient(180deg,#3d3438,#0d0a0c);transition:transform .1s}
+.zbird-chick .zbird-chick-eye::before {content:"";position:absolute;left:3em;top:3em;width:4em;height:7em;border-radius:3em;background:#fff}
+.zbird-chick .zbird-chick-eye::after {content:"";position:absolute;right:3em;bottom:4em;width:3em;height:3em;border-radius:50%;background:rgba(255,255,255,.8)}
+.zbird-chick .zbird-chick-btn.blink .zbird-chick-eye {transform:scaleY(.12)}
+
+.zbird-chick .zbird-chick-beak {position:absolute;z-index:3;left:50%;top:50em;transform:translateX(-50%);width:26em;height:19em}
+.zbird-chick .zbird-chick-beak span {position:absolute;left:0;width:26em;background:radial-gradient(ellipse at 50% 20%,#FFC48A,#FF8A2B 60%,#E86A10);
+  box-shadow:0 0 0 1.5em rgba(255,255,255,.6);transition:transform .12s}
+.zbird-chick .zbird-chick-beak span:nth-child(1) {top:0;height:10em;border-radius:50% 50% 20% 20%/80% 80% 20% 20%}
+.zbird-chick .zbird-chick-beak span:nth-child(2) {top:9em;height:8em;border-radius:20% 20% 50% 50%/20% 20% 80% 80%}
+.zbird-chick .zbird-chick-btn.peep .zbird-chick-beak span:nth-child(1) {transform:translateY(-3em)}
+.zbird-chick .zbird-chick-btn.peep .zbird-chick-beak span:nth-child(2) {transform:translateY(3em)}
+
+.zbird-chick .zbird-chick-shell {position:absolute;z-index:4;left:-4em;right:-4em;bottom:-2em;height:36em;
+  background:radial-gradient(ellipse at 50% 0%,#FFFFFF 0%,#FBF7F0 50%,#EDE4D6 100%);
+  clip-path:polygon(0 36%,7% 10%,14% 40%,22% 6%,30% 38%,38% 4%,46% 36%,54% 6%,62% 40%,70% 8%,78% 38%,86% 6%,93% 36%,100% 14%,100% 100%,0 100%)}
+.zbird-chick .zbird-chick-shell::after {content:"";position:absolute;left:44em;top:17em;width:18em;height:6em;border-radius:50%;background:rgba(255,255,255,.95)}
+.zbird-chick .zbird-chick-dot {position:absolute;z-index:4;border-radius:50%;background:#F7D9B6;opacity:.8}
+
+.zbird-chick .zbird-chick-peep {position:absolute;z-index:6;inset-inline:0;top:10em;text-align:center;color:#854F0B;
+  pointer-events:none;white-space:nowrap}
+
+
+.zbird-chick .zbird-chick-btn { font: inherit; }
+.zbird-chick .zbird-chick-btn:focus-visible { outline-width: max(2px, 3em); }
+.zbird-chick .zbird-chick-peep span { font: 600 15em/1 system-ui, sans-serif; }
+.zbird-chick .zbird-chick-peep[hidden] { display: block; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-grp,
+  .zbird-chick .zbird-chick-grp:has(.zbird-chick-btn:active),
+  .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-tuft { transform: none; }
+  .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-tuft { transform: translateX(-50%); }
+  .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-wing.l { transform: rotate(10deg); }
+  .zbird-chick .zbird-chick-wrap:has(.zbird-chick-btn:hover) .zbird-chick-wing.r { transform: rotate(-10deg); }
+  .zbird-chick .zbird-chick-wrap.flap .zbird-chick-wing { animation: none; }
+  .zbird-chick .zbird-chick-grp, .zbird-chick .zbird-chick-tuft,
+  .zbird-chick .zbird-chick-eye, .zbird-chick .zbird-chick-beak span { transition: none; }
+}
+
+</style><script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
+<header><a href="./">← Button Studio</a></header><main><h1>Y2K Glossy Chick Button</h1><div class="zbird-chick" data-peep="cheep cheep">
   <div class="zbird-chick-wrap">
     <div class="zbird-chick-grp">
       <span aria-hidden="true" class="zbird-chick-tuft"><span></span><span></span><span></span></span>
@@ -19,3 +104,62 @@
     <span class="zbird-chick-peep" aria-hidden="true" hidden><span></span></span>
   </div>
 </div>
+</main><script>(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const component of document.querySelectorAll('.zbird-chick')) {
+    const button = component.querySelector('.zbird-chick-btn');
+    const wrap = component.querySelector('.zbird-chick-wrap');
+    const feedback = component.querySelector('.zbird-chick-peep');
+    if (!button || !wrap || !feedback) continue;
+
+    const caption = feedback.firstElementChild;
+    const timers = new Set();
+    let captionAnimation;
+    const later = (callback, delay) => {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
+        callback();
+      }, delay);
+      timers.add(timer);
+    };
+    const reset = () => {
+      for (const timer of timers) clearTimeout(timer);
+      timers.clear();
+      wrap.classList.remove('flap');
+      captionAnimation?.cancel();
+      captionAnimation = undefined;
+      button.classList.remove('blink', 'peep');
+      feedback.hidden = true;
+    };
+    motion.addEventListener('change', reset);
+    button.addEventListener('click', (event) => {
+      reset();
+      const still = motion.matches || event.detail === 0;
+      const message = component.dataset.peep ?? 'cheep cheep';
+      if (message) {
+        if (caption.textContent !== message) caption.textContent = message;
+        feedback.hidden = false;
+        if (!still) {
+          captionAnimation = feedback.animate([
+            { translate: '0 0', opacity: 1 },
+            { translate: '0 -16em', opacity: 0 },
+          ], { duration: 1000, easing: 'ease-out', fill: 'forwards' });
+        }
+      }
+      if (!still) {
+        wrap.classList.add('flap');
+        button.classList.add('blink');
+        const peep = () => {
+          button.classList.add('peep');
+          later(() => button.classList.remove('peep'), 110);
+        };
+        peep();
+        later(peep, 180);
+        later(() => button.classList.remove('blink'), 160);
+        later(() => wrap.classList.remove('flap'), 700);
+      }
+      later(reset, 1000);
+    });
+  }
+})();
+</script></html>

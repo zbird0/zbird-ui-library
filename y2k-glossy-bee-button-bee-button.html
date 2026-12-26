@@ -1,4 +1,71 @@
-<div class="zbird-bee" data-buzz="zzzzzzzz">
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Y2K Glossy Bee Button | ZBIRD</title>
+<style>
+body{margin:0;background:#fff3e2;color:#421f30;font-family:system-ui}main{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding-inline:18px;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}header{position:absolute;top:14px;left:18px}a{color:inherit}h1{font:clamp(22px,4vw,40px) Georgia,serif;margin:0}.embed header,.embed h1{display:none}.embed main{min-height:100svh}.embed body{background:radial-gradient(ellipse at 50% 36%,#fffae8,#f8c687)}[class^="zbird-"]{max-width:100%}
+.zbird-bee { container-type:inline-size; width:min(100%, var(--bee-width, 300px)); }
+.zbird-bee *, .zbird-bee *::before, .zbird-bee *::after { box-sizing:border-box; }
+.zbird-bee-wrap{position:relative;display:grid;justify-content:center;padding:64em 0 22em;font-size:min(1px, 100cqi / 300);line-height:1;direction:ltr}
+.zbird-bee-grp{position:relative;width:260em;height:108em;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.zbird-bee-grp:has(button:active){transform:scale(.94,.9)}
+.zbird-bee-wrap.buzz:not(.still) .zbird-bee-grp{animation:zbird-bee-vib .07s linear 8}
+@keyframes zbird-bee-vib{0%,100%{translate:0 0}25%{translate:1.5em -1em}75%{translate:-1.5em 1em}}
+.zbird-bee-wing{position:absolute;z-index:0;top:-38em;width:64em;height:54em;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
+background:radial-gradient(ellipse at 35% 30%,rgba(255,255,255,.95) 0%,rgba(225,240,255,.75) 45%,rgba(200,220,255,.55) 100%);
+box-shadow:0 0 0 2em rgba(255,255,255,.85),0 6em 14em rgba(120,150,220,.25),inset 0 -6em 10em rgba(170,190,250,.35)}
+.zbird-bee-wing::after{content:"";position:absolute;left:14em;top:9em;width:22em;height:10em;border-radius:50%;background:rgba(255,255,255,.95);transform:rotate(-20deg)}
+.zbird-bee-wing.l{left:58em;transform-origin:90% 95%;transform:rotate(-22deg)}
+.zbird-bee-wing.r{right:58em;transform-origin:10% 95%;transform:rotate(22deg)}
+.zbird-bee-wrap.buzz:not(.still) .zbird-bee-wing.l{animation:zbird-bee-wl .09s linear 6 alternate}
+.zbird-bee-wrap.buzz:not(.still) .zbird-bee-wing.r{animation:zbird-bee-wr .09s linear 6 alternate}
+@keyframes zbird-bee-wl{from{transform:rotate(-22deg)}to{transform:rotate(-38deg)}}
+@keyframes zbird-bee-wr{from{transform:rotate(22deg)}to{transform:rotate(38deg)}}
+.zbird-bee-ant{position:absolute;z-index:2;top:-30em;width:3em;height:32em;background:#1a1416;border-radius:2em;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.zbird-bee-ant::after{content:"";position:absolute;left:-6em;top:-10em;width:14em;height:14em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6b5a66,#120d11 70%);box-shadow:inset 0 2em 2em rgba(255,255,255,.3)}
+.zbird-bee-ant::before{content:"";position:absolute;left:-2em;top:-7em;width:4em;height:4em;border-radius:50%;background:#fff;z-index:1}
+.zbird-bee-ant.l{left:108em;transform-origin:bottom center;transform:rotate(-24deg)}
+.zbird-bee-ant.r{right:108em;transform-origin:bottom center;transform:rotate(24deg)}
+.zbird-bee-cb{position:absolute;inset:0;z-index:1;overflow:hidden;width:260em;height:108em;padding:0;border:none;border-radius:54em;cursor:pointer;
+background:radial-gradient(ellipse at 50% 12%,#FFFDE4 0%,#FFE873 35%,#FFCC1F 75%,#F2AE00 100%);
+box-shadow:0 14em 28em rgba(220,150,20,.38),0 0 0 3em rgba(255,255,255,.75),inset 0 -8em 16em rgba(210,130,0,.38),inset 0 6em 10em rgba(255,255,255,.9)}
+.zbird-bee-grp:has(button:active) .zbird-bee-cb{box-shadow:0 5em 12em rgba(220,150,20,.3),0 0 0 3em rgba(255,255,255,.75),inset 0 -5em 10em rgba(210,130,0,.42)}
+.zbird-bee-stripe{position:absolute;z-index:2;top:-6em;bottom:-6em;width:24em;border-radius:12em;background:linear-gradient(90deg,#3a3034 0%,#1a1416 50%,#0d0a0c 100%);box-shadow:inset 0 -4em 6em rgba(0,0,0,.4)}
+.zbird-bee-stripe::after{content:"";position:absolute;left:5em;top:16em;width:6em;height:24em;border-radius:4em;background:rgba(255,255,255,.35)}
+.zbird-bee-gloss{position:absolute;z-index:5;left:30em;right:30em;top:5em;height:30em;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.zbird-bee-shine{position:absolute;z-index:5;right:22em;bottom:22em;width:8em;height:8em;border-radius:50%;background:rgba(255,255,255,.85);pointer-events:none}
+.zbird-bee-eye{position:absolute;z-index:3;top:32em;width:13em;height:24em;border-radius:7em;background:linear-gradient(180deg,#3d3438,#0d0a0c);transition:transform .1s}
+.zbird-bee-eye::before{content:"";position:absolute;left:3em;top:3em;width:4em;height:7em;border-radius:3em;background:#fff}
+.zbird-bee-eye::after{content:"";position:absolute;right:3em;bottom:4em;width:3em;height:3em;border-radius:50%;background:rgba(255,255,255,.8)}
+.zbird-bee-cb.blink .zbird-bee-eye{transform:scaleY(.12)}
+.zbird-bee-smile{position:absolute;z-index:3;left:50%;top:58em;width:20em;height:10em;transform:translateX(-50%);border-bottom:3em solid #2a1e10;border-radius:0 0 14em 14em;transition:width .15s,height .15s}
+.zbird-bee-cb.hum .zbird-bee-smile{width:14em;height:14em;border:3em solid #2a1e10;border-radius:50%}
+.zbird-bee-buzz-t{position:absolute;z-index:6;left:50%;top:19%;transform:translateX(-50%);font-size:15em;font-weight:500;color:#633806;pointer-events:none;white-space:nowrap;animation:zbird-bee-up 1s ease-out forwards}
+@keyframes zbird-bee-up{to{transform:translate(-50%,-2.53em);opacity:0}}
+@keyframes zbird-bee-hover-l{from{transform:rotate(-22deg)}to{transform:rotate(-38deg)}}
+@keyframes zbird-bee-hover-r{from{transform:rotate(22deg)}to{transform:rotate(38deg)}}
+@media (hover: hover) {
+.zbird-bee-wrap:has(button:hover:not(:active)) .zbird-bee-grp{transform:translateY(-4em) scale(1.03)}
+.zbird-bee-wrap:has(button:hover) .zbird-bee-wing.l{animation:zbird-bee-hover-l .09s linear 6 alternate}
+.zbird-bee-wrap:has(button:hover) .zbird-bee-wing.r{animation:zbird-bee-hover-r .09s linear 6 alternate}
+.zbird-bee-wrap:has(button:hover) .zbird-bee-ant.l{transform:rotate(-34deg)}.zbird-bee-wrap:has(button:hover) .zbird-bee-ant.r{transform:rotate(34deg)}
+}
+
+.zbird-bee-cb:focus-visible { outline:3px solid #4c2770; outline-offset:4px; }
+.zbird-bee-cb { touch-action:manipulation; font:inherit; appearance:none; }
+.zbird-bee-buzz-t { max-width:100%; overflow:hidden; text-overflow:ellipsis; font-family:system-ui,sans-serif; }
+.zbird-bee-buzz-t[hidden] { display:none; }
+.zbird-bee-wrap.still .zbird-bee-buzz-t { animation:none; }
+.zbird-bee-wrap.still:has(button:focus-visible) .zbird-bee-cb { outline-color:#824800; }
+@media (prefers-reduced-motion: reduce) {
+  .zbird-bee .zbird-bee-wrap *, .zbird-bee .zbird-bee-wrap *::before,
+  .zbird-bee .zbird-bee-wrap *::after { animation:none; transition:none; }
+  .zbird-bee .zbird-bee-grp:is(:hover,:active,:has(button:active)),
+  .zbird-bee .zbird-bee-wrap:has(button:hover:not(:active)) .zbird-bee-grp { transform:none; }
+  .zbird-bee .zbird-bee-wrap:has(button:hover) .zbird-bee-ant.l { transform:rotate(-24deg); }
+  .zbird-bee .zbird-bee-wrap:has(button:hover) .zbird-bee-ant.r { transform:rotate(24deg); }
+}
+
+</style><script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
+<header><a href="./">← Button Studio</a></header><main><h1>Y2K Glossy Bee Button</h1><div class="zbird-bee" data-buzz="zzzzzzzz">
 <div class="zbird-bee-wrap">
 <div class="zbird-bee-grp">
 <span aria-hidden="true" class="zbird-bee-wing l"></span><span aria-hidden="true" class="zbird-bee-wing r"></span>
@@ -14,3 +81,40 @@
   <span class="zbird-bee-buzz-t" aria-hidden="true" hidden></span>
 </div>
 </div>
+</main><script>(() => {
+  for (const bee of document.querySelectorAll('.zbird-bee')) {
+    const wrap = bee.querySelector('.zbird-bee-wrap');
+    const button = bee.querySelector('.zbird-bee-cb');
+    const message = bee.querySelector('.zbird-bee-buzz-t');
+    let stopBuzz, stopHum, stopBlink, hideMessage;
+
+    button.addEventListener('click', (event) => {
+      clearTimeout(stopBuzz);
+      clearTimeout(stopHum);
+      clearTimeout(stopBlink);
+      clearTimeout(hideMessage);
+      wrap.classList.remove('buzz');
+      button.classList.remove('blink', 'hum');
+      message.hidden = true;
+
+      const still = event.detail === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      wrap.classList.toggle('still', still);
+      void wrap.offsetWidth;
+      message.textContent = bee.dataset.buzz ?? 'zzzzzzzz';
+      message.hidden = !message.textContent;
+
+      if (!still) {
+        wrap.classList.add('buzz');
+        button.classList.add('blink', 'hum');
+        stopBuzz = setTimeout(() => wrap.classList.remove('buzz'), 560);
+        stopHum = setTimeout(() => button.classList.remove('hum'), 440);
+        stopBlink = setTimeout(() => button.classList.remove('blink'), 160);
+      }
+      hideMessage = setTimeout(() => {
+        message.hidden = true;
+        wrap.classList.remove('still');
+      }, 1000);
+    });
+  }
+})();
+</script></html>

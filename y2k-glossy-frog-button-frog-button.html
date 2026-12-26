@@ -1,4 +1,70 @@
-<div class="frog-wrap" data-zbird-frog>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Y2K Glossy Frog Button | ZBIRD</title>
+<style>
+body{margin:0;background:#fff3e2;color:#421f30;font-family:system-ui}main{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding-inline:18px;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}header{position:absolute;top:14px;left:18px}a{color:inherit}h1{font:clamp(22px,4vw,40px) Georgia,serif;margin:0}.embed header,.embed h1{display:none}.embed main{min-height:100svh}.embed body{background:radial-gradient(ellipse at 50% 36%,#fffae8,#f8c687)}[class^="zbird-"]{max-width:100%}
+.frog-wrap .frog-spark{position:absolute;background:#fff;pointer-events:none;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  animation:frog-tw 2.4s ease-in-out infinite paused}
+@keyframes frog-tw{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+
+.frog-wrap{position:relative;display:inline-block;width:min(240px,100%);padding-top:50px}
+
+.frog-eyes{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+
+
+.frog-eye{position:relative;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#FFFFFF 0%,#FFFFFF 62%,#EEF3F5 78%,#D8E2E6 100%);
+  box-shadow:0 0 0 3px rgba(220,232,236,.95),0 0 0 6px rgba(255,255,255,.55),0 10px 16px rgba(90,140,80,.28),inset 0 -6px 10px rgba(150,170,180,.3)}
+.frog-eye:nth-child(1){transform:rotate(-4deg)}
+.frog-eye:nth-child(2){transform:rotate(6deg) scale(.94)}
+
+.frog-pupil{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#3a3336 0%,#151012 60%,#050304 100%);transform:translateY(22px)}
+
+.frog-dome{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.frog-dome::before{content:"";position:absolute;left:16px;top:9px;width:42px;height:20px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));transform:rotate(-18deg)}
+.frog-dome::after{content:"";position:absolute;right:16px;bottom:14px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.8)}
+
+.frog-btn{position:relative;z-index:1;overflow:hidden;width:100%;height:124px;padding:0;border:none;
+  border-radius:64px 64px 54px 54px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(ellipse at 50% 15%,#E9FFD9 0%,#BEEFA0 45%,#8FD879 85%,#76C766 100%);
+  box-shadow:0 16px 32px rgba(90,160,80,.35),0 0 0 3px rgba(255,255,255,.7),inset 0 -10px 18px rgba(60,140,60,.4),inset 0 6px 10px rgba(255,255,255,.8);
+  transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.frog-btn:focus-visible{outline:3px solid #3B6D11;outline-offset:5px}
+@media (hover:hover) {
+  .frog-wrap:hover .frog-eyes{transform:translateX(-50%) translateY(-4px)}
+  .frog-wrap:hover .frog-btn{transform:translateY(-3px) scale(1.03)}
+}
+.frog-wrap .frog-btn:active{transform:scale(.94)}
+
+.frog-gloss{position:absolute;z-index:3;left:30px;right:30px;bottom:44px;height:30px;border-radius:50%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0))}
+.frog-shine{position:absolute;z-index:3;right:28px;bottom:20px;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);pointer-events:none}
+
+.frog-blush{position:absolute;z-index:2;top:62px;width:30px;height:14px;border-radius:50%;
+  background:radial-gradient(ellipse,#FF9CB8 0%,rgba(255,156,184,0) 75%)}
+
+.frog-mouth{position:absolute;z-index:2;left:50%;top:66px;width:16px;height:20px;transform:translateX(-50%);transform-origin:top center;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 70%,#E5729F 0%,#9A2F55 55%,#3E1A10 100%);
+  box-shadow:0 0 0 2.5px #2E5A1C,inset 0 3px 4px rgba(0,0,0,.35);
+  }
+.frog-wrap.frog-in-view .frog-spark{animation-play-state:running}
+
+@media (prefers-reduced-motion:reduce){
+  .frog-wrap .frog-eyes,.frog-wrap:hover .frog-eyes{transition:none;transform:translateX(-50%)}
+  .frog-wrap .frog-btn,.frog-wrap:hover .frog-btn,.frog-wrap .frog-btn:active{transition:none;transform:none}
+  .frog-wrap .frog-spark{animation:none}
+}
+
+.frog-wrap, .frog-wrap * { box-sizing: border-box; }
+.frog-wrap .frog-spark { z-index: 4; }
+
+
+
+</style><script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
+<header><a href="./">← Button Studio</a></header><main><h1>Y2K Glossy Frog Button</h1><div class="frog-wrap" data-zbird-frog>
 <span class="frog-spark" aria-hidden="true" style="width:18px;height:18px;left:-3%;top:24%"></span>
 <span class="frog-spark" aria-hidden="true" style="width:12px;height:12px;right:-2%;top:18%;animation-delay:.8s"></span>
 <span class="frog-spark" aria-hidden="true" style="width:14px;height:14px;right:4%;bottom:7%;animation-delay:1.4s"></span>
@@ -15,3 +81,138 @@
     <span class="frog-shine"></span>
   </button>
 </div>
+</main><script>document.querySelectorAll("[data-zbird-frog]").forEach(wrap => {
+  const button = wrap.querySelector('.frog-btn');
+  const mouth = button.querySelector('.frog-mouth');
+  if (typeof mouth.animate !== 'function') return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const radius = 22;
+  const eyes = [...wrap.querySelectorAll('.frog-pupil')].map(el => ({
+    el, animation: null, positions: []
+  }));
+  const timestep = 1000 / 60;
+  let inView = !('IntersectionObserver' in window);
+  let previousPointer;
+  let lastPointerNudge = -Infinity;
+  let mouthAnimation;
+
+  const canMove = () => inView && !document.hidden && !motion.matches;
+
+  function syncVisibility() {
+    const active = canMove();
+    wrap.classList.toggle('frog-in-view', active);
+    if (active) return;
+
+    previousPointer = undefined;
+    for (const eye of eyes) {
+      eye.animation?.cancel();
+      eye.animation = null;
+      eye.positions = [];
+    }
+    mouthAnimation?.cancel();
+  }
+
+  function simulate(eye) {
+    eye.vx = (eye.vx - eye.x * .032) * .86;
+    eye.vy = (eye.vy + .60) * .86;
+    eye.x += eye.vx;
+    eye.y += eye.vy;
+    const distance = Math.hypot(eye.x, eye.y);
+    if (distance <= radius) return;
+
+    const nx = eye.x / distance;
+    const ny = eye.y / distance;
+    eye.x = nx * radius;
+    eye.y = ny * radius;
+    const outwardSpeed = eye.vx * nx + eye.vy * ny;
+    if (outwardSpeed <= 0) return;
+
+    eye.vx -= 1.4 * outwardSpeed * nx;
+    eye.vy -= 1.4 * outwardSpeed * ny;
+  }
+
+  function sample(eye) {
+    const time = eye.animation?.currentTime;
+    if (time == null || eye.animation.playState === 'finished') {
+      return { x: 0, y: radius, vx: 0, vy: 0 };
+    }
+
+    const frame = Math.max(0, Math.min(time / timestep, eye.positions.length - 1));
+    const index = Math.floor(frame);
+    const start = eye.positions[index];
+    const end = eye.positions[index + 1] ?? start;
+    const progress = frame - index;
+    return {
+      x: start.x + (end.x - start.x) * progress,
+      y: start.y + (end.y - start.y) * progress,
+      vx: start.vx + (end.vx - start.vx) * progress,
+      vy: start.vy + (end.vy - start.vy) * progress
+    };
+  }
+
+  function nudge(dx, dy) {
+    if (!canMove()) return;
+
+    for (const [index, eye] of eyes.entries()) {
+      const state = sample(eye);
+      const strength = index === 0 ? 1 : .8;
+      state.vx = Math.max(-14, Math.min(14, state.vx + dx * strength));
+      state.vy = Math.max(-14, Math.min(14, state.vy + dy * strength));
+
+      const positions = [{ ...state }];
+      for (let frame = 0; frame < 72; frame++) {
+        simulate(state);
+        positions.push({ ...state });
+        const settled = Math.abs(state.x) < .25 && state.y > radius - .25 &&
+          Math.abs(state.vx) < .2 && Math.abs(state.vy) < .2;
+        if (settled) break;
+      }
+      positions.push({ x: 0, y: radius, vx: 0, vy: 0 });
+
+      eye.animation?.cancel();
+      eye.positions = positions;
+      eye.animation = eye.el.animate(positions.map(({ x, y }) => ({
+        transform: `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`
+      })), { duration: (positions.length - 1) * timestep });
+    }
+  }
+
+  wrap.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') nudge(4, -6);
+  });
+  wrap.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !canMove()) return;
+
+    if (previousPointer && event.timeStamp - lastPointerNudge < 80) return;
+    if (previousPointer && Math.hypot(event.clientX - previousPointer.x, event.clientY - previousPointer.y) >= 3) {
+      lastPointerNudge = event.timeStamp;
+      nudge((previousPointer.x - event.clientX) * .22, (previousPointer.y - event.clientY) * .22);
+    }
+    previousPointer = { x: event.clientX, y: event.clientY };
+  });
+  wrap.addEventListener('pointerleave', () => { previousPointer = undefined; });
+
+  button.addEventListener('click', () => {
+    if (!canMove()) return;
+
+    nudge(7, -13);
+    mouthAnimation?.cancel();
+    mouthAnimation = mouth.animate([
+      { transform: 'translateX(-50%) scale(1)' },
+      { transform: 'translateX(-50%) scale(1.5)', offset: .35 },
+      { transform: 'translateX(-50%) scale(1)' }
+    ], { duration: 320, easing: 'ease-out' });
+  });
+
+  motion.addEventListener('change', syncVisibility);
+  document.addEventListener('visibilitychange', syncVisibility);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncVisibility();
+    }).observe(wrap);
+  }
+  syncVisibility();
+});
+
+</script></html>

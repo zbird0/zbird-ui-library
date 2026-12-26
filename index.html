@@ -14,6 +14,8 @@ header{border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;alig
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hero{grid-template-columns:1fr}.feature{border-radius:22px 22px 54px 22px}.grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art img{transition:none}}
+.feature{width:100%;height:clamp(235px,32vw,390px)}.grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(255px,31%,390px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:#a45e80 var(--ink)}.grid article{scroll-snap-align:start}.controls{display:flex;gap:8px}.controls button{border:1px solid var(--line);background:var(--panel);color:var(--cream);border-radius:50%;width:44px;height:44px;font-size:21px;cursor:pointer}.controls button:hover{background:var(--pink);color:var(--ink)}.controls button:focus-visible,.grid:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:560px){.grid{grid-auto-columns:84%}} 
 </style>
 </head>
 <body>
@@ -21,11 +23,11 @@ header{border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;alig
 <main class="wrap">
   <section class="hero" aria-labelledby="title">
     <div><h1 id="title">Button <em>Studio</em></h1><p>Interactive buttons with free HTML, CSS, and JavaScript source files.</p></div>
-    <a class="feature" href="y2k-glossy-bee-button-bee-button.html" aria-label="Try the Glossy Bee Button"><img src="y2k-glossy-bee-button-preview.png" alt="Glossy yellow bee button"></a>
+    <iframe class="feature" title="Try the Glossy Bee Button" src="y2k-glossy-bee-button-bee-button.html?embed" ></iframe>
   </section>
   <section class="gallery" aria-labelledby="gallery-title">
-    <div class="gallery-label"><strong id="gallery-title">Button collection</strong><span>12 buttons</span></div>
-    <div class="grid">
+    <div class="gallery-label"><strong id="gallery-title">Button collection</strong><div class="controls"><button type="button" data-move="-1" aria-label="Previous buttons">←</button><button type="button" data-move="1" aria-label="Next buttons">→</button></div></div>
+    <div class="grid" tabindex="0" aria-label="Swipe or scroll to browse buttons">
     <article id="y2k-glossy-bee-button">
       <a class="art" href="y2k-glossy-bee-button-bee-button.html" aria-label="Try Y2K Glossy Bee Button"><img src="y2k-glossy-bee-button-preview.png" alt="" loading="lazy" decoding="async"></a>
       <div class="details">
@@ -149,5 +151,15 @@ header{border-bottom:1px solid var(--line)}nav{min-height:68px;display:flex;alig
     </div>
   </section>
 </main>
+<script>
+const strip = document.querySelector('.grid');
+for (const button of document.querySelectorAll('[data-move]')) {
+  button.addEventListener('click', () => {
+    const card = strip.querySelector('article');
+    const step = card.offsetWidth + parseFloat(getComputedStyle(strip).columnGap);
+    strip.scrollBy({left: step * Number(button.dataset.move), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  });
+}
+</script>
 </body>
 </html>
